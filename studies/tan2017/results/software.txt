@@ -1,0 +1,4 @@
+R 4.5.3
+limma 3.68.5
+babelgene 22.9
+HGNChelper 0.8.16

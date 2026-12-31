@@ -1,0 +1,16 @@
+number,fact,verdict,genes,pmids
+1,"T cells need a second signal, such as CD28, as well as the TCR signal to activate fully.",Agree,"CD28, CD80, CD86",1313950
+2,LCK is needed for normal early TCR signaling.,Agree,LCK,1505025
+3,ZAP-70 is needed for normal TCR signaling in human T cells.,Agree,ZAP70,8202713
+4,Calcium entry through the ORAI1 channel is needed for a normal T cell response.,Agree,"ORAI1, STIM1",16582901
+5,Calcineurin links the calcium signal to NFAT and is the step blocked by cyclosporin A and FK506 (tacrolimus).,Agree,"PPP3CA, PPP3CB, NFATC1, NFATC2",1377362
+6,"IL-2/CD25 signaling supports T cell expansion after activation, and is also essential for keeping T cells in check in the body.",Agree,"IL2, IL2RA",1830926; 7584142; 7489743
+7,MYC is needed for T cells to switch their metabolism and multiply after activation.,Agree,"MYC, HIF1A",22195744
+8,"mTORC1, through Raptor, is needed for resting T cells to start dividing.",Agree,"RPTOR, MTOR",24315998; 28285833
+9,"Activated T cells switch on glycolysis, which they need for full cytokine production more than for division.",Agree,"HK2, LDHA, GAPDH, IFNG, IL2",23746840; 28285833
+10,KLF2 is present in resting T cells and falls quickly after activation.,Agree,"KLF2, S1PR1, SELL",9302292; 16855590
+11,CD69 appears on T cells within hours of activation.,Agree,"CD69, S1PR1",7682535; 16525420; 21606508
+12,"NUR77 (NR4A1) reports TCR signaling, and its level follows the strength of the signal.",,NR4A1,21606508
+13,"CTLA-4 is a brake: without it, T cells activate and multiply out of control.",Agree,CTLA4,7584144; 7481803
+14,"TCR stimulation switches on PD-1, so PD-1 alone doesn't show that a T cell is exhausted.",Agree,"PDCD1, CD274",8671665; 11015443
+15,Activated human CD4 T cells can express FOXP3 briefly without becoming regulatory T cells.,Agree,FOXP3,17154262; 17329235

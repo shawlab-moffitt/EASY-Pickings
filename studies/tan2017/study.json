@@ -1,0 +1,172 @@
+{
+  "study": "tan2017",
+  "title": "Integrative proteomics and phosphoproteomics of T cell activation",
+  "citation": "Tan H, Yang K, Li Y, et al. Immunity 2017",
+  "pmid": "28285833",
+  "doi": "10.1016/j.immuni.2017.02.010",
+  "data": "Data S6 of the paper (protein intensities)",
+  "species": "mouse",
+  "cells": "Naive T cells from mice, activated in culture with anti-CD3 and anti-CD28 antibodies",
+  "molecule": "protein",
+  "method": "TMT mass spectrometry, 2 biological replicates per group",
+  "topic": "T cell activation",
+  "facts": "facts/tcell_activation.csv",
+  "status": "draft",
+  "version": 1,
+  "rule": {
+    "fdr": 0.05,
+    "fold": 1.5,
+    "largest_set": 200,
+    "smallest_set": 10
+  },
+  "sets": [
+    {
+      "number": 1,
+      "name": "TAN2017_TCELL_ACTIVATION_2H_UP",
+      "comparison": "2h_vs_0h",
+      "direction": "up",
+      "kind": "Response to a stimulus (early)",
+      "question": "Which proteins rise in the first 2 hours of T cell activation?",
+      "means": "An early response to stimulation: immediate early transcription factors and their quick targets. TNF/NF-kB signaling is the clearest theme.",
+      "other_causes": "Any fast stress or stimulus can switch on many of the same genes, including warming, handling or separating cells.",
+      "cannot_tell": "Whether the cells went on to divide or work as effector cells. Whether the signal came from the T cell receptor in particular.",
+      "confirm": "Look for CD25 at a later time point, and compare with unstimulated cells handled in the same way.",
+      "human_check": {
+        "times": [
+          "2H",
+          "6H",
+          "12H",
+          "24H"
+        ],
+        "reading": "Unclear. At 2 h the set overlaps human genes that rise and human genes that fall, with only a few shared genes each way. By 12 and 24 h it matches genes that fall, which fits a brief early response."
+      }
+    },
+    {
+      "number": 2,
+      "name": "TAN2017_TCELL_ACTIVATION_8H_UP",
+      "comparison": "8h_vs_0h",
+      "direction": "up",
+      "kind": "Response to a stimulus (middle)",
+      "question": "Which proteins are higher after 8 hours of T cell activation?",
+      "means": "T cells that have received an activating signal and are preparing to grow: CD25, CD69, IL-2 and cyclin D rise together.",
+      "other_causes": "Cytokines such as IL-2 can raise part of this set without a new antigen signal. Other activated white blood cells share many of these genes.",
+      "cannot_tell": "Whether the cells are dividing yet. PD-1 is in this set because activation switches it on; that is not evidence of exhaustion.",
+      "confirm": "Check that resting genes such as KLF2, SELL (CD62L) and S1PR1 fall in the same samples.",
+      "human_check": {
+        "times": [
+          "2H",
+          "6H",
+          "12H",
+          "24H"
+        ],
+        "reading": "Partly supported. It matches genes that rise in human cells at 2 h and 6 h, but by 24 h it matches genes that fall as well, as expected if many early genes rise only briefly."
+      }
+    },
+    {
+      "number": 3,
+      "name": "TAN2017_TCELL_ACTIVATION_8H_DN",
+      "comparison": "8h_vs_0h",
+      "direction": "down",
+      "kind": "Response to a stimulus (middle)",
+      "question": "Which proteins are lower after 8 hours of T cell activation?",
+      "means": "Loss of the resting state. The set includes KLF2, SELL (CD62L) and S1PR1, which control T cell movement through lymph nodes.",
+      "other_causes": "A different mix of cells: fewer naive T cells in a sample would also lower these genes. CD62L can be shed from the cell surface.",
+      "cannot_tell": "Whether falling KLF2 causes activation or only marks a change in movement. That is debated.",
+      "confirm": "Check that CD25 and CD69 rise in the same samples, and count naive and memory T cells.",
+      "human_check": {
+        "times": [
+          "2H",
+          "6H",
+          "12H",
+          "24H"
+        ],
+        "reading": "Weak. It matches genes that fall in human cells at 24 h only, with 5 shared genes."
+      }
+    },
+    {
+      "number": 4,
+      "name": "TAN2017_TCELL_ACTIVATION_16H_UP",
+      "comparison": "16h_vs_0h",
+      "direction": "up",
+      "kind": "Response to a stimulus (late)",
+      "question": "Which proteins are higher after 16 hours of T cell activation?",
+      "means": "The result of T cell activation: IL-2/STAT5 signaling, cholesterol synthesis and MYC targets, as cells get ready to grow and divide.",
+      "other_causes": "Other fast-growing cells, including tumor cells, share the growth part of this set (cholesterol synthesis, ribosome production, MYC targets).",
+      "cannot_tell": "What drives activation. LCK, ZAP-70 and Raptor are needed but hardly change, so they are not in this set. PD-1 rises here because of activation; that is not evidence of exhaustion.",
+      "confirm": "Check T cell markers and the resting genes (set 5), and compare with a proliferation set such as E2F targets.",
+      "human_check": {
+        "times": [
+          "2H",
+          "6H",
+          "12H",
+          "24H"
+        ],
+        "reading": "Partly supported. It matches genes that rise in human cells at 2, 6 and 24 h, but not at 12 h."
+      }
+    },
+    {
+      "number": 5,
+      "name": "TAN2017_TCELL_ACTIVATION_16H_DN",
+      "comparison": "16h_vs_0h",
+      "direction": "down",
+      "kind": "Response to a stimulus (late)",
+      "question": "Which proteins are lower after 16 hours of T cell activation?",
+      "means": "Loss of the resting, naive-like state. Hallmark sets explain little of this list, so describe it by its own genes (KLF2, S1PR1, IL7R, SELL, PDCD4).",
+      "other_causes": "Fewer naive T cells in the sample. Loss of a small number of other cell types during culture can also lower proteins.",
+      "cannot_tell": "Whether each protein is made less, broken down faster, or diluted as cells grow.",
+      "confirm": "Check that set 4 goes up in the same samples, and count naive and memory T cells.",
+      "human_check": {
+        "times": [
+          "2H",
+          "6H",
+          "12H",
+          "24H"
+        ],
+        "reading": "Supported at 2 h and 24 h, where it matches genes that fall in human cells. Weaker at 6 h and absent at 12 h."
+      }
+    },
+    {
+      "number": 6,
+      "name": "TAN2017_TCELL_RAPTOR_LOSS_16H_DN",
+      "comparison": "RaptorKO_vs_WT_16h",
+      "direction": "down",
+      "kind": "Response to losing a gene (cause is known)",
+      "question": "Which proteins are lower at 16 hours when T cells lack Raptor (mTORC1)?",
+      "means": "T cells that fail to enter the cell cycle. DNA copying and cell division genes (E2F targets, G2M checkpoint) dominate.",
+      "other_causes": "Anything that stops T cells dividing gives a similar pattern, so a match does not point to mTORC1 by itself.",
+      "cannot_tell": "Which proteins mTORC1 controls directly. Most of these fall because the cells do not start dividing.",
+      "confirm": "Measure mTORC1 activity itself, for example phosphorylated S6 or 4E-BP1."
+    },
+    {
+      "number": 7,
+      "name": "TAN2017_TCELL_RAPTOR_LOSS_16H_UP",
+      "comparison": "RaptorKO_vs_WT_16h",
+      "direction": "up",
+      "held_back": "Probably shows other cell types and not an effect of losing Raptor. The list holds many antibody genes from B cells and mast cell or basophil proteases (Mcpt8, Prss34, Cpa3), and most of it is already higher in resting knockout cells before activation.",
+      "kind": "Held back: probably a different mix of cells",
+      "question": "Which proteins are higher at 16 hours when T cells lack Raptor (mTORC1)?",
+      "means": "Do not use as a Raptor signature.",
+      "other_causes": "A small number of B cells, mast cells or basophils in the knockout samples would explain it.",
+      "cannot_tell": "Whether any of these proteins rise inside T cells.",
+      "confirm": "Repeat with more strictly purified T cells, or check the genes in single-cell data."
+    }
+  ],
+  "groups": {
+    "2h_vs_0h": [
+      "cells activated for 2 h",
+      "resting cells (0 h)"
+    ],
+    "8h_vs_0h": [
+      "cells activated for 8 h",
+      "resting cells (0 h)"
+    ],
+    "16h_vs_0h": [
+      "cells activated for 16 h",
+      "resting cells (0 h)"
+    ],
+    "RaptorKO_vs_WT_16h": [
+      "Raptor knockout cells activated for 16 h",
+      "normal cells activated for 16 h"
+    ]
+  }
+}

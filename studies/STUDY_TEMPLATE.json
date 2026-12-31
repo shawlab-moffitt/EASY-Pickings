@@ -1,0 +1,32 @@
+{
+  "study": "firstauthorYEAR",
+  "title": "",
+  "citation": "",
+  "pmid": "",
+  "doi": "",
+  "data": "Where the data came from (GEO number, supplementary table)",
+  "species": "mouse or human",
+  "cells": "",
+  "molecule": "RNA, protein or phosphosite",
+  "method": "",
+  "topic": "",
+  "facts": "facts/<topic>.csv",
+  "status": "draft",
+  "version": 1,
+  "rule": {"fdr": 0.05, "fold": 1.5, "largest_set": 200, "smallest_set": 10},
+  "groups": {"treated_vs_control": ["treated cells", "control cells"]},
+  "sets": [
+    {
+      "number": 0,
+      "name": "FIRSTAUTHORYEAR_CELL_WHAT_CHANGED_UP",
+      "comparison": "treated_vs_control",
+      "direction": "up",
+      "kind": "",
+      "question": "",
+      "means": "",
+      "other_causes": "",
+      "cannot_tell": "",
+      "confirm": ""
+    }
+  ]
+}
