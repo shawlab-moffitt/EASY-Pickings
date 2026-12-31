@@ -1,12 +1,10 @@
-# Step 4. Save the gene sets as R lists for EASY, PATH-SURVEYOR and other R tools.
-# Run from the repository's top folder:  Rscript scripts/4_export.R
-# Needs only base R. Run it after scripts/2_build.py, which clears the exports folder.
+# Optional check in R: the .RData files made by scripts/2_build.py hold the same sets as the .gmt files.
+# Run from the repository's top folder:  Rscript scripts/4_export.R      Needs only base R.
 
 for (sp in c("mouse", "human")) {
-  x <- read.delim(sprintf("exports/EASY-Pickings.%s.tsv", sp), quote = "", colClasses = "character")
-  gs <- split(x$gene, factor(x$term, levels = unique(x$term)))
-  gs <- lapply(gs, as.character)
-  save(gs, file = sprintf("exports/EASY-Pickings.%s.RData", sp), version = 2)   # one named list, as both apps expect
-  stopifnot(identical(unname(unlist(gs)), x$gene), !anyDuplicated(names(gs)))
-  cat(sp, ":", length(gs), "sets\n")
+  e <- new.env()
+  load(sprintf("exports/EASY-Pickings.%s.RData", sp), e)      # one named list called gs, as EASY and PATH-SURVEYOR expect
+  p <- strsplit(readLines(sprintf("exports/EASY-Pickings.%s.gmt", sp)), "\t")
+  stopifnot(identical(e$gs, setNames(lapply(p, `[`, -(1:2)), vapply(p, `[`, "", 1))))
+  cat(sp, ":", length(e$gs), "sets, all the same\n")
 }

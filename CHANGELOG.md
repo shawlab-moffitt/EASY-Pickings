@@ -1,5 +1,11 @@
 # Changes
 
+## New tools, 2026-12-31
+
+- Added `new_studies/` and `update.py`: put in a study file from EASY-Highlite and rebuild everything with one command.
+- Studies measured in human cells can be added, and are converted to mouse.
+- The gene match table now covers all mouse genes. Matches used before have not changed.
+
 ## 0.2 (draft)
 
 - Added sets that follow the course of each gene over time, with names such as `TIME_0hr_2hrNC_8hrUP_16hrUP`: 8 mouse sets and 8 human sets. One mouse set held back.

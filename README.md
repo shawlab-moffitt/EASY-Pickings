@@ -4,7 +4,9 @@
 
 Gene sets with their meaning attached, for people and for AI agents. Every set comes from reanalyzed public data and has a card that says what it shows, what else could cause it, what it can't tell you and how strong the evidence is.
 
-**Version 0.2, draft.** One study, 14 mouse sets and 14 human sets. The interpretations have not been reviewed yet.
+<!-- counts:start -->
+**Version 0.2.** 1 study, 14 mouse sets and 14 human sets. None of the interpretations have been reviewed yet.
+<!-- counts:end -->
 
 ## Mouse and human
 
@@ -99,9 +101,9 @@ Run it again after each new version. It replaces the older EASY-Pickings sets.
 
 ## How a set is made
 
-1. Test every gene with limma (`scripts/1_analyze.R`).
+1. Test every gene, with limma or DESeq2.
 2. Keep genes with FDR below 5% and at least a 1.5-fold change. If more than 200 pass, keep the 200 largest changes. Fewer than 10: no set.
-3. Fill in the evidence by script: strongest genes, repeat in a second experiment, Hallmark themes, and a check against human data.
+3. Fill in the evidence by script: strongest genes, Hallmark themes, similar sets from other studies, and a repeat where there is one.
 4. Write the interpretation, marked `draft`.
 5. A scientist reviews it and changes the status.
 
@@ -118,22 +120,35 @@ The cards are in `held_back/` so that nobody has to find this out twice.
 
 ## Add a study
 
-1. Make a folder in `studies/` and copy `studies/STUDY_TEMPLATE.json` into it as `study.json`.
-2. Save the test results as `results/all_comparisons.csv` with the same columns as `studies/tan2017`.
-3. For a time course, add the `time_course` block from the template, and one set for each pattern with at least 10 genes. The first build writes `time_patterns.csv`, which shows the patterns that occur. This works best with 3 to 6 time points.
-4. Give each set a new number. Never reuse or change an old number.
-5. Run `python scripts/2_build.py`, `python scripts/3_check.py` and `Rscript scripts/4_export.R`, in that order. For a time course, `python scripts/5_plot_times.py <study>` draws the picture.
+1. Analyze the data in [EASY-Highlite](https://shawlab-moffitt.github.io/EASY-Highlite/), open the tab **Add to EASY-Pickings** and save the study file.
+2. Put the file in `new_studies/`, as it is.
+3. Double-click `update.command` (Mac), or run `python3 update.py`. It needs Python 3.9 or later and nothing else.
+4. Look at the changes in GitHub Desktop, then commit and push.
 
-`scripts/1_analyze.R` and the "Repeat" text in `scripts/2_build.py` are written for the first study. They need small changes for the next one, including for data measured in human cells.
+The update checks the study, gives its sets the next free numbers, rebuilds the mouse and human files, cards, exports and this page, raises the version and empties `new_studies/`. If something is wrong, it says what and changes nothing. `python3 update.py --check` only looks.
 
-When a published set changes, raise its `version`. When the library changes, raise `VERSION` and add a line to `CHANGELOG.md`.
+- **One rule for all:** the update applies the rule above to the full table of tested genes. The cutoffs used on screen don't matter.
+- **Both species:** a study is used in the species it was measured in, and converted for the other. Those names end in `_FROM_MOUSE` or `_FROM_HUMAN`.
+- **Second comparison from the same paper:** save it under the same study name, and it joins that study.
+- **Published sets don't change.** The update stops if an old set would get other genes. To replace one on purpose, raise its study's `version` in `study.json`.
+- **To edit a card,** change its text in `studies/<study>/study.json` and run the update again.
+- **Public data only.** This repository is public, and every tested gene goes with the study.
 
-## Limits of version 0.2
+`studies/STUDY_TEMPLATE.json` shows the format, for studies made without EASY-Highlite. `scripts/1_analyze.R` repeats the statistics of the first study. `python scripts/5_plot_times.py <study>` draws a time course and needs matplotlib.
 
-- One paper, one lab, two replicates per group.
-- Protein only. RNA and protein can disagree.
-- Only T cell activation in culture with antibodies.
+## Limits
+
+- The first study is one paper from one lab, with two replicates per group. Each card gives its own numbers.
+- RNA and protein can disagree. Each card says which was measured.
 - The time patterns rest on 4 time points and have not been repeated. A gene near the 1.5-fold cutoff could fall into a neighboring pattern.
+
+## Studies
+
+<!-- studies:start -->
+| Study | Measured | Sets | Source |
+|---|---|---|---|
+| `tan2017` | protein, mouse: T cell activation | 14 | Tan H, Yang K, Li Y, et al. Immunity 2017, PMID 28285833 |
+<!-- studies:end -->
 
 ## Sources
 

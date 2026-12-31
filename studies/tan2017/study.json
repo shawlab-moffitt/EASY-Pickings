@@ -11,6 +11,7 @@
   "method": "TMT mass spectrometry, 2 biological replicates per group",
   "topic": "T cell activation",
   "facts": "facts/tcell_activation.csv",
+  "repeat": "tan2017",
   "status": "draft",
   "version": 1,
   "rule": {

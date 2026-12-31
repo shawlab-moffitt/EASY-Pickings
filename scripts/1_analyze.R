@@ -1,4 +1,4 @@
-# Step 1. Test each comparison of a study and match mouse genes to human genes.
+# Step 1. Test each comparison of the first study (Tan 2017). Studies from EASY-Highlite come already tested.
 # Run from the repository's top folder:  Rscript scripts/1_analyze.R
 # Needs: limma, babelgene, HGNChelper
 
@@ -55,20 +55,7 @@ r <- rbind(
 dir.create(file.path(study, "results"), showWarnings = FALSE, recursive = TRUE)
 write.csv(r, file.path(study, "results/all_comparisons.csv"), row.names = FALSE, quote = TRUE)
 
-# Mouse to human: the human gene that most databases agree on, at least 3 of them, no ties.
-genes <- sort(unique(r$gene))
-o <- orthologs(genes = genes, species = "mouse", human = FALSE, min_support = 1, top = FALSE)
-map <- do.call(rbind, lapply(genes, function(g) {
-  q <- o[o$symbol == g, ]
-  if (!nrow(q)) return(data.frame(mouse = g, human = "", databases = 0, note = "no human match"))
-  top <- max(q$support_n); h <- sort(unique(q$human_symbol[q$support_n == top]))
-  if (top < 3) return(data.frame(mouse = g, human = "", databases = top, note = "fewer than 3 databases agree"))
-  if (length(h) > 1) return(data.frame(mouse = g, human = "", databases = top, note = paste("tie:", paste(head(h, 6), collapse = "/"))))
-  data.frame(mouse = g, human = h, databases = top, note = "")
-}))
-dir.create("reference", showWarnings = FALSE)
-write.csv(map, "reference/mouse_to_human.csv", row.names = FALSE, quote = TRUE)
-cat(nrow(map), "mouse genes;", sum(map$human != ""), "matched to human\n")
+# Matches between mouse and human genes are in reference/mouse_to_human.csv, made by scripts/0_gene_matches.R.
 writeLines(c(paste("R", getRversion()), paste("limma", packageVersion("limma")),
              paste("babelgene", packageVersion("babelgene")), paste("HGNChelper", packageVersion("HGNChelper"))),
            file.path(study, "results/software.txt"))
