@@ -111,7 +111,7 @@ def markdown(c):
 
 
 def main():
-    for d in ("mouse", "human"):
+    for d in ("mouse", "human", "exports"):
         shutil.rmtree(d, ignore_errors=True)
     m2h = {r["mouse"]: r["human"] for r in rows("reference/mouse_to_human.csv")}
     hall = {"mouse": gmt("reference/hallmark_mouse.gmt"), "human": gmt("reference/hallmark_human.gmt")}
@@ -211,6 +211,21 @@ def main():
     table("index.csv", ["id", "name", "species", "measured_in", "topic", "kind", "direction", "genes", "molecule", "status", "in_gene_set_file", "study", "pmid"],
           [[c["id"], c["name"], c["species"], c["measured_in"], c["topic"], c["kind"], c["direction"], c["size"], c["molecule"], c["status"],
             "no" if c.get("held_back") else "yes", c["study"], c["pmid"]] for c in cards])
+    # Files for R and the Shiny apps. These names never change, so an app can always point to the same place.
+    for sp in ("mouse", "human"):
+        mine = [c for c in live if c["species"] == sp]
+        base = f"exports/EASY-Pickings.{sp}"
+        os.makedirs("exports", exist_ok=True)
+        shutil.copyfile(f"{sp}/EASY-Pickings.{sp}.v{version}.gmt", f"{base}.gmt")
+        write(f"{base}.tsv", "term\tgene\n" + "".join(f"{c['name']}\t{g}\n" for c in mine for g in c["genes"]))
+        write(f"{base}.categories_EASY.txt", "GeneSet_Database\tGeneSet_Sub_Category\tGeneSet_Name\n" +
+              "".join(f"EASY-Pickings\t{c['topic']}\t{c['name']}\n" for c in mine))
+        write(f"{base}.categories_PATH-SURVEYOR.txt", "GeneSet_Database\tGeneSet_Category\tGeneSet_Sub_Category\tGeneSet_Name\n" +
+              "".join(f"EASY-Pickings\t{c['topic']}\t{c['kind']}\t{c['name']}\n" for c in mine))
+    keys = ["name", "id", "version", "status", "species", "measured_in", "topic", "kind", "question", "means", "other_causes",
+            "cannot_tell", "confirm", "repeat", "background", "pmid"]
+    clean = lambda v: str(v).replace("\t", " ").replace("\n", " ").replace('"', "'")
+    write("exports/EASY-Pickings.cards.tsv", "\t".join(keys) + "\n" + "".join("\t".join(clean(c[k]) for k in keys) + "\n" for c in live))
     print(len(live), "sets released;", len(cards) - len(live), "held back")
 
 

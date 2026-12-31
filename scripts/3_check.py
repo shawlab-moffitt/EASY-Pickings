@@ -35,5 +35,13 @@ for c in lib["sets"]:
         mouse = next(x for x in lib["sets"] if x["id"] == c["converted_from"])
         need(set(g) == {m2h[x] for x in mouse["genes"] if m2h.get(x)}, f"{n}: does not match its mouse set")
 need({r["id"] for r in index if r["in_gene_set_file"] == "yes"} == set(ids), "index.csv does not match the cards")
+for sp in ("mouse", "human"):
+    names = [c["name"] for c in lib["sets"] if c["species"] == sp]
+    pairs = [l.rstrip("\n").split("\t") for l in open(f"exports/EASY-Pickings.{sp}.tsv", encoding="utf-8")][1:]
+    for n in names:
+        need([g for t, g in pairs if t == n] == files[n], f"exports: genes of {n} differ from the gene set file")
+    for app, width in (("EASY", 3), ("PATH-SURVEYOR", 4)):
+        cat = [l.rstrip("\n").split("\t") for l in open(f"exports/EASY-Pickings.{sp}.categories_{app}.txt", encoding="utf-8")]
+        need(all(len(r) == width for r in cat) and [r[-1] for r in cat[1:]] == names, f"exports: the {sp} category table for {app} is wrong")
 print("\n".join("PROBLEM: " + b for b in bad) or f"All checks passed: {len(ids)} sets")
 sys.exit(bool(bad))

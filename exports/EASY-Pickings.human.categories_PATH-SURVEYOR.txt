@@ -1,0 +1,7 @@
+GeneSet_Database	GeneSet_Category	GeneSet_Sub_Category	GeneSet_Name
+EASY-Pickings	T cell activation	Response to a stimulus (early)	TAN2017_TCELL_ACTIVATION_2H_UP_FROM_MOUSE
+EASY-Pickings	T cell activation	Response to a stimulus (middle)	TAN2017_TCELL_ACTIVATION_8H_UP_FROM_MOUSE
+EASY-Pickings	T cell activation	Response to a stimulus (middle)	TAN2017_TCELL_ACTIVATION_8H_DN_FROM_MOUSE
+EASY-Pickings	T cell activation	Response to a stimulus (late)	TAN2017_TCELL_ACTIVATION_16H_UP_FROM_MOUSE
+EASY-Pickings	T cell activation	Response to a stimulus (late)	TAN2017_TCELL_ACTIVATION_16H_DN_FROM_MOUSE
+EASY-Pickings	T cell activation	Response to losing a gene (cause is known)	TAN2017_TCELL_RAPTOR_LOSS_16H_DN_FROM_MOUSE

@@ -1,0 +1,7 @@
+GeneSet_Database	GeneSet_Sub_Category	GeneSet_Name
+EASY-Pickings	T cell activation	TAN2017_TCELL_ACTIVATION_2H_UP
+EASY-Pickings	T cell activation	TAN2017_TCELL_ACTIVATION_8H_UP
+EASY-Pickings	T cell activation	TAN2017_TCELL_ACTIVATION_8H_DN
+EASY-Pickings	T cell activation	TAN2017_TCELL_ACTIVATION_16H_UP
+EASY-Pickings	T cell activation	TAN2017_TCELL_ACTIVATION_16H_DN
+EASY-Pickings	T cell activation	TAN2017_TCELL_RAPTOR_LOSS_16H_DN
