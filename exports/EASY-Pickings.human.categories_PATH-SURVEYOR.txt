@@ -5,3 +5,11 @@ EASY-Pickings	T cell activation	Response to a stimulus (middle)	TAN2017_TCELL_AC
 EASY-Pickings	T cell activation	Response to a stimulus (late)	TAN2017_TCELL_ACTIVATION_16H_UP_FROM_MOUSE
 EASY-Pickings	T cell activation	Response to a stimulus (late)	TAN2017_TCELL_ACTIVATION_16H_DN_FROM_MOUSE
 EASY-Pickings	T cell activation	Response to losing a gene (cause is known)	TAN2017_TCELL_RAPTOR_LOSS_16H_DN_FROM_MOUSE
+EASY-Pickings	T cell activation	Change over time	TAN2017_TCELL_TIME_RISE_THEN_FALL_FROM_MOUSE
+EASY-Pickings	T cell activation	Change over time	TAN2017_TCELL_TIME_0hr_2hrUP_8hrNC_16hrNC_FROM_MOUSE
+EASY-Pickings	T cell activation	Change over time	TAN2017_TCELL_TIME_0hr_2hrNC_8hrUP_16hrNC_FROM_MOUSE
+EASY-Pickings	T cell activation	Change over time	TAN2017_TCELL_TIME_0hr_2hrNC_8hrUP_16hrUP_FROM_MOUSE
+EASY-Pickings	T cell activation	Change over time	TAN2017_TCELL_TIME_0hr_2hrNC_8hrNC_16hrUP_FROM_MOUSE
+EASY-Pickings	T cell activation	Change over time	TAN2017_TCELL_TIME_GRADUAL_UP_FROM_MOUSE
+EASY-Pickings	T cell activation	Change over time	TAN2017_TCELL_TIME_0hr_2hrNC_8hrDN_16hrNC_FROM_MOUSE
+EASY-Pickings	T cell activation	Change over time	TAN2017_TCELL_TIME_GRADUAL_DN_FROM_MOUSE

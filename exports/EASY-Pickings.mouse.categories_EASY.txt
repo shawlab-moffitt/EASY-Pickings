@@ -5,3 +5,11 @@ EASY-Pickings	T cell activation	TAN2017_TCELL_ACTIVATION_8H_DN
 EASY-Pickings	T cell activation	TAN2017_TCELL_ACTIVATION_16H_UP
 EASY-Pickings	T cell activation	TAN2017_TCELL_ACTIVATION_16H_DN
 EASY-Pickings	T cell activation	TAN2017_TCELL_RAPTOR_LOSS_16H_DN
+EASY-Pickings	T cell activation	TAN2017_TCELL_TIME_RISE_THEN_FALL
+EASY-Pickings	T cell activation	TAN2017_TCELL_TIME_0hr_2hrUP_8hrNC_16hrNC
+EASY-Pickings	T cell activation	TAN2017_TCELL_TIME_0hr_2hrNC_8hrUP_16hrNC
+EASY-Pickings	T cell activation	TAN2017_TCELL_TIME_0hr_2hrNC_8hrUP_16hrUP
+EASY-Pickings	T cell activation	TAN2017_TCELL_TIME_0hr_2hrNC_8hrNC_16hrUP
+EASY-Pickings	T cell activation	TAN2017_TCELL_TIME_GRADUAL_UP
+EASY-Pickings	T cell activation	TAN2017_TCELL_TIME_0hr_2hrNC_8hrDN_16hrNC
+EASY-Pickings	T cell activation	TAN2017_TCELL_TIME_GRADUAL_DN

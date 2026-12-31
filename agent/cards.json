@@ -1,6 +1,6 @@
 {
  "library": "EASY-Pickings",
- "version": "0.1",
+ "version": "0.2",
  "sets": [
   {
    "id": "EP-M-0001",
@@ -3740,6 +3740,5024 @@
     "SLC4A7",
     "TIPIN",
     "TFRC"
+   ]
+  },
+  {
+   "id": "EP-M-0008",
+   "name": "TAN2017_TCELL_TIME_RISE_THEN_FALL",
+   "version": 1,
+   "status": "draft",
+   "species": "mouse",
+   "measured_in": "mouse",
+   "topic": "T cell activation",
+   "kind": "Change over time",
+   "question": "Which proteins rise and then fall within 16 hours of T cell activation?",
+   "cells": "Naive T cells from mice, activated in culture with anti-CD3 and anti-CD28 antibodies",
+   "compared": "each time point with the one before it",
+   "comparison": "time pattern",
+   "molecule": "protein",
+   "method": "TMT mass spectrometry, 2 biological replicates per group",
+   "direction": "Rises early, then falls again by 16 h (any pattern with UP followed by DN)",
+   "size": 12,
+   "passed": 12,
+   "rule": "Each step is UP or DN at 1.5-fold or more with FDR below 5%, NC below 1.5-fold. Genes with an unclear step are left out; the 200 largest changes are kept",
+   "time_pattern": {
+    "times": [
+     "0hr",
+     "2hr",
+     "8hr",
+     "16hr"
+    ],
+    "code": "rise then fall",
+    "words": "Rises early, then falls again by 16 h (any pattern with UP followed by DN)",
+    "typical_course": [
+     2.36,
+     3.2,
+     2.02
+    ]
+   },
+   "means": "A short-lived early response. It is led by transcription factors that switch on fast and are then switched down (ATF3, NR4A1, FOSL2, ETS2), together with CD40LG. Most are still above their starting level at 16 h.",
+   "other_causes": "Handling, warming or stress can cause a brief rise in many of the same genes.",
+   "cannot_tell": "When exactly each protein peaks: the study has nothing between 2 and 8 h, or between 8 and 16 h. The set is small, so a few genes can decide a result.",
+   "confirm": "Measure more early time points, and compare with unstimulated cells handled in the same way.",
+   "top_genes": [
+    {
+     "gene": "Atf3",
+     "fold": 5.472,
+     "course": [
+      2.42,
+      8.54,
+      5.47
+     ]
+    },
+    {
+     "gene": "Zfp36l1",
+     "fold": 3.169,
+     "course": [
+      2.49,
+      7.19,
+      3.17
+     ]
+    },
+    {
+     "gene": "Cd40lg",
+     "fold": 3.415,
+     "course": [
+      2.89,
+      6.09,
+      3.42
+     ]
+    },
+    {
+     "gene": "Fosl2",
+     "fold": 3.748,
+     "course": [
+      2.31,
+      5.8,
+      3.75
+     ]
+    },
+    {
+     "gene": "Nr4a1",
+     "fold": 2.077,
+     "course": [
+      5.6,
+      3.31,
+      2.08
+     ]
+    },
+    {
+     "gene": "Tagap",
+     "fold": 2.995,
+     "course": [
+      2.81,
+      5.1,
+      3.0
+     ]
+    },
+    {
+     "gene": "Ets2",
+     "fold": 1.345,
+     "course": [
+      2.31,
+      3.09,
+      1.35
+     ]
+    },
+    {
+     "gene": "Tagap1",
+     "fold": 1.973,
+     "course": [
+      2.08,
+      3.04,
+      1.97
+     ]
+    },
+    {
+     "gene": "Btg2",
+     "fold": 1.003,
+     "course": [
+      2.78,
+      1.14,
+      1.0
+     ]
+    },
+    {
+     "gene": "Nr4a2",
+     "fold": 1.389,
+     "course": [
+      2.23,
+      2.15,
+      1.39
+     ]
+    },
+    {
+     "gene": "Tfap2d",
+     "fold": 1.065,
+     "course": [
+      2.1,
+      1.13,
+      1.06
+     ]
+    },
+    {
+     "gene": "Tmem254",
+     "fold": 0.986,
+     "course": [
+      1.72,
+      1.06,
+      0.99
+     ]
+    }
+   ],
+   "known_genes": [],
+   "repeat": "The timing has not been repeated: the paper's second experiment only has 0 h and 16 h. Of the 7 genes also measured there, 6 (86%) end up on the same side of their starting level at 16 h.",
+   "themes": [
+    {
+     "set": "TNFA signaling via NFKB",
+     "shared": 6,
+     "of": 97,
+     "times_expected": 42.5,
+     "P": 2e-09,
+     "FDR": 9.9e-08
+    },
+    {
+     "set": "KRAS signaling DN",
+     "shared": 3,
+     "of": 40,
+     "times_expected": 51.5,
+     "P": 2.3e-05,
+     "FDR": 0.00057
+    },
+    {
+     "set": "p53 pathway",
+     "shared": 3,
+     "of": 98,
+     "times_expected": 21.0,
+     "P": 0.00033,
+     "FDR": 0.0049
+    },
+    {
+     "set": "UV response up",
+     "shared": 3,
+     "of": 104,
+     "times_expected": 19.8,
+     "P": 0.0004,
+     "FDR": 0.0049
+    }
+   ],
+   "themes_all_passed": [],
+   "human_check": [],
+   "background": "mouse/background/tan2017_experiment1.txt",
+   "background_size": 8239,
+   "study": "tan2017",
+   "citation": "Tan H, Yang K, Li Y, et al. Immunity 2017",
+   "pmid": "28285833",
+   "doi": "10.1016/j.immuni.2017.02.010",
+   "data": "Data S6 of the paper (protein intensities)",
+   "genes": [
+    "Atf3",
+    "Zfp36l1",
+    "Cd40lg",
+    "Fosl2",
+    "Nr4a1",
+    "Tagap",
+    "Ets2",
+    "Tagap1",
+    "Btg2",
+    "Nr4a2",
+    "Tfap2d",
+    "Tmem254"
+   ]
+  },
+  {
+   "id": "EP-H-0008",
+   "name": "TAN2017_TCELL_TIME_RISE_THEN_FALL_FROM_MOUSE",
+   "version": 1,
+   "status": "draft",
+   "species": "human",
+   "measured_in": "mouse",
+   "converted_from": "EP-M-0008",
+   "topic": "T cell activation",
+   "kind": "Change over time",
+   "question": "Which proteins rise and then fall within 16 hours of T cell activation?",
+   "cells": "Naive T cells from mice, activated in culture with anti-CD3 and anti-CD28 antibodies",
+   "compared": "each time point with the one before it",
+   "comparison": "time pattern",
+   "molecule": "protein",
+   "method": "TMT mass spectrometry, 2 biological replicates per group",
+   "direction": "Rises early, then falls again by 16 h (any pattern with UP followed by DN)",
+   "size": 11,
+   "passed": 12,
+   "mouse_size": 12,
+   "rule": "Each step is UP or DN at 1.5-fold or more with FDR below 5%, NC below 1.5-fold. Genes with an unclear step are left out; the 200 largest changes are kept",
+   "time_pattern": {
+    "times": [
+     "0hr",
+     "2hr",
+     "8hr",
+     "16hr"
+    ],
+    "code": "rise then fall",
+    "words": "Rises early, then falls again by 16 h (any pattern with UP followed by DN)",
+    "typical_course": [
+     2.36,
+     3.2,
+     2.02
+    ]
+   },
+   "means": "A short-lived early response. It is led by transcription factors that switch on fast and are then switched down (ATF3, NR4A1, FOSL2, ETS2), together with CD40LG. Most are still above their starting level at 16 h.",
+   "other_causes": "Handling, warming or stress can cause a brief rise in many of the same genes.",
+   "cannot_tell": "When exactly each protein peaks: the study has nothing between 2 and 8 h, or between 8 and 16 h. The set is small, so a few genes can decide a result.",
+   "confirm": "Measure more early time points, and compare with unstimulated cells handled in the same way.",
+   "top_genes": [
+    {
+     "gene": "ATF3",
+     "fold": 5.472,
+     "course": [
+      2.42,
+      8.54,
+      5.47
+     ]
+    },
+    {
+     "gene": "ZFP36L1",
+     "fold": 3.169,
+     "course": [
+      2.49,
+      7.19,
+      3.17
+     ]
+    },
+    {
+     "gene": "CD40LG",
+     "fold": 3.415,
+     "course": [
+      2.89,
+      6.09,
+      3.42
+     ]
+    },
+    {
+     "gene": "FOSL2",
+     "fold": 3.748,
+     "course": [
+      2.31,
+      5.8,
+      3.75
+     ]
+    },
+    {
+     "gene": "NR4A1",
+     "fold": 2.077,
+     "course": [
+      5.6,
+      3.31,
+      2.08
+     ]
+    },
+    {
+     "gene": "TAGAP",
+     "fold": 2.995,
+     "course": [
+      2.81,
+      5.1,
+      3.0
+     ]
+    },
+    {
+     "gene": "ETS2",
+     "fold": 1.345,
+     "course": [
+      2.31,
+      3.09,
+      1.35
+     ]
+    },
+    {
+     "gene": "BTG2",
+     "fold": 1.003,
+     "course": [
+      2.78,
+      1.14,
+      1.0
+     ]
+    },
+    {
+     "gene": "NR4A2",
+     "fold": 1.389,
+     "course": [
+      2.23,
+      2.15,
+      1.39
+     ]
+    },
+    {
+     "gene": "TFAP2D",
+     "fold": 1.065,
+     "course": [
+      2.1,
+      1.13,
+      1.06
+     ]
+    },
+    {
+     "gene": "TMEM254",
+     "fold": 0.986,
+     "course": [
+      1.72,
+      1.06,
+      0.99
+     ]
+    }
+   ],
+   "known_genes": [],
+   "repeat": "The timing has not been repeated: the paper's second experiment only has 0 h and 16 h. Of the 7 genes also measured there, 6 (86%) end up on the same side of their starting level at 16 h.",
+   "themes": [
+    {
+     "set": "TNFA signaling via NFKB",
+     "shared": 6,
+     "of": 98,
+     "times_expected": 41.4,
+     "P": 2e-09,
+     "FDR": 9.8e-08
+    },
+    {
+     "set": "KRAS signaling DN",
+     "shared": 3,
+     "of": 42,
+     "times_expected": 48.3,
+     "P": 2.7e-05,
+     "FDR": 0.00067
+    },
+    {
+     "set": "p53 pathway",
+     "shared": 3,
+     "of": 97,
+     "times_expected": 20.9,
+     "P": 0.00033,
+     "FDR": 0.0055
+    },
+    {
+     "set": "UV response up",
+     "shared": 3,
+     "of": 107,
+     "times_expected": 19.0,
+     "P": 0.00044,
+     "FDR": 0.0055
+    }
+   ],
+   "themes_all_passed": [],
+   "human_check": [],
+   "background": "human/background/tan2017_experiment1.txt",
+   "background_size": 7436,
+   "study": "tan2017",
+   "citation": "Tan H, Yang K, Li Y, et al. Immunity 2017",
+   "pmid": "28285833",
+   "doi": "10.1016/j.immuni.2017.02.010",
+   "data": "Data S6 of the paper (protein intensities)",
+   "genes": [
+    "ATF3",
+    "ZFP36L1",
+    "CD40LG",
+    "FOSL2",
+    "NR4A1",
+    "TAGAP",
+    "ETS2",
+    "BTG2",
+    "NR4A2",
+    "TFAP2D",
+    "TMEM254"
+   ]
+  },
+  {
+   "id": "EP-M-0009",
+   "name": "TAN2017_TCELL_TIME_0hr_2hrUP_8hrNC_16hrNC",
+   "version": 1,
+   "status": "draft",
+   "species": "mouse",
+   "measured_in": "mouse",
+   "topic": "T cell activation",
+   "kind": "Change over time",
+   "question": "Which proteins rise within 2 hours of T cell activation and stay up?",
+   "cells": "Naive T cells from mice, activated in culture with anti-CD3 and anti-CD28 antibodies",
+   "compared": "each time point with the one before it",
+   "comparison": "time pattern",
+   "molecule": "protein",
+   "method": "TMT mass spectrometry, 2 biological replicates per group",
+   "direction": "Rises by 2 h, then stays level",
+   "size": 21,
+   "passed": 21,
+   "rule": "Each step is UP or DN at 1.5-fold or more with FDR below 5%, NC below 1.5-fold. Genes with an unclear step are left out; the 200 largest changes are kept",
+   "time_pattern": {
+    "times": [
+     "0hr",
+     "2hr",
+     "8hr",
+     "16hr"
+    ],
+    "code": "0hr_2hrUP_8hrNC_16hrNC",
+    "words": "Rises by 2 h, then stays level",
+    "typical_course": [
+     2.08,
+     1.88,
+     1.99
+    ]
+   },
+   "means": "An early response that lasts. TNF/NF-kB signaling is the clearest theme (FOS, JUNB, DUSP2, NFKBID, TNF).",
+   "other_causes": "Any fast stimulus or stress can switch on many of these genes.",
+   "cannot_tell": "Whether the protein is still being made at 16 h or is only slow to break down.",
+   "confirm": "Measure RNA at the same time points. RNA that has already fallen would point to a stable protein.",
+   "top_genes": [
+    {
+     "gene": "Bcl2a1c",
+     "fold": 3.131,
+     "course": [
+      2.87,
+      4.06,
+      3.13
+     ]
+    },
+    {
+     "gene": "Dusp2",
+     "fold": 3.085,
+     "course": [
+      2.78,
+      4.03,
+      3.08
+     ]
+    },
+    {
+     "gene": "Zfp36",
+     "fold": 1.777,
+     "course": [
+      3.5,
+      2.62,
+      1.78
+     ]
+    },
+    {
+     "gene": "Tgoln2",
+     "fold": 3.189,
+     "course": [
+      2.82,
+      2.47,
+      3.19
+     ]
+    },
+    {
+     "gene": "Tgoln1",
+     "fold": 2.981,
+     "course": [
+      2.49,
+      2.36,
+      2.98
+     ]
+    },
+    {
+     "gene": "Fos",
+     "fold": 2.098,
+     "course": [
+      2.3,
+      2.9,
+      2.1
+     ]
+    },
+    {
+     "gene": "Nfkbid",
+     "fold": 2.302,
+     "course": [
+      1.9,
+      2.69,
+      2.3
+     ]
+    },
+    {
+     "gene": "Bcl2a1b",
+     "fold": 2.357,
+     "course": [
+      2.09,
+      2.68,
+      2.36
+     ]
+    },
+    {
+     "gene": "Junb",
+     "fold": 2.3,
+     "course": [
+      2.08,
+      2.55,
+      2.3
+     ]
+    },
+    {
+     "gene": "Tob2",
+     "fold": 2.204,
+     "course": [
+      2.45,
+      1.88,
+      2.2
+     ]
+    },
+    {
+     "gene": "Neil3",
+     "fold": 2.352,
+     "course": [
+      1.99,
+      1.6,
+      2.35
+     ]
+    },
+    {
+     "gene": "Tnf",
+     "fold": 1.649,
+     "course": [
+      2.28,
+      1.91,
+      1.65
+     ]
+    }
+   ],
+   "known_genes": [],
+   "repeat": "The timing has not been repeated: the paper's second experiment only has 0 h and 16 h. Of the 14 genes also measured there, 13 (93%) end up on the same side of their starting level at 16 h.",
+   "themes": [
+    {
+     "set": "TNFA signaling via NFKB",
+     "shared": 7,
+     "of": 97,
+     "times_expected": 28.3,
+     "P": 2.6e-09,
+     "FDR": 1.3e-07
+    },
+    {
+     "set": "Estrogen response late",
+     "shared": 3,
+     "of": 76,
+     "times_expected": 15.5,
+     "P": 0.00089,
+     "FDR": 0.022
+    },
+    {
+     "set": "p53 pathway",
+     "shared": 3,
+     "of": 98,
+     "times_expected": 12.0,
+     "P": 0.0019,
+     "FDR": 0.027
+    },
+    {
+     "set": "Hypoxia",
+     "shared": 3,
+     "of": 103,
+     "times_expected": 11.4,
+     "P": 0.0021,
+     "FDR": 0.027
+    },
+    {
+     "set": "IL6 JAK STAT3 signaling",
+     "shared": 2,
+     "of": 38,
+     "times_expected": 20.6,
+     "P": 0.0041,
+     "FDR": 0.041
+    }
+   ],
+   "themes_all_passed": [],
+   "human_check": [],
+   "background": "mouse/background/tan2017_experiment1.txt",
+   "background_size": 8239,
+   "study": "tan2017",
+   "citation": "Tan H, Yang K, Li Y, et al. Immunity 2017",
+   "pmid": "28285833",
+   "doi": "10.1016/j.immuni.2017.02.010",
+   "data": "Data S6 of the paper (protein intensities)",
+   "genes": [
+    "Bcl2a1c",
+    "Dusp2",
+    "Zfp36",
+    "Tgoln2",
+    "Tgoln1",
+    "Fos",
+    "Nfkbid",
+    "Bcl2a1b",
+    "Junb",
+    "Tob2",
+    "Neil3",
+    "Tnf",
+    "Tomm20",
+    "mt-Nd2",
+    "Susd6",
+    "Jun",
+    "Ighg2c",
+    "Fn1",
+    "Ier5",
+    "Xirp2",
+    "Marco"
+   ]
+  },
+  {
+   "id": "EP-H-0009",
+   "name": "TAN2017_TCELL_TIME_0hr_2hrUP_8hrNC_16hrNC_FROM_MOUSE",
+   "version": 1,
+   "status": "draft",
+   "species": "human",
+   "measured_in": "mouse",
+   "converted_from": "EP-M-0009",
+   "topic": "T cell activation",
+   "kind": "Change over time",
+   "question": "Which proteins rise within 2 hours of T cell activation and stay up?",
+   "cells": "Naive T cells from mice, activated in culture with anti-CD3 and anti-CD28 antibodies",
+   "compared": "each time point with the one before it",
+   "comparison": "time pattern",
+   "molecule": "protein",
+   "method": "TMT mass spectrometry, 2 biological replicates per group",
+   "direction": "Rises by 2 h, then stays level",
+   "size": 18,
+   "passed": 21,
+   "mouse_size": 21,
+   "rule": "Each step is UP or DN at 1.5-fold or more with FDR below 5%, NC below 1.5-fold. Genes with an unclear step are left out; the 200 largest changes are kept",
+   "time_pattern": {
+    "times": [
+     "0hr",
+     "2hr",
+     "8hr",
+     "16hr"
+    ],
+    "code": "0hr_2hrUP_8hrNC_16hrNC",
+    "words": "Rises by 2 h, then stays level",
+    "typical_course": [
+     2.08,
+     1.88,
+     1.99
+    ]
+   },
+   "means": "An early response that lasts. TNF/NF-kB signaling is the clearest theme (FOS, JUNB, DUSP2, NFKBID, TNF).",
+   "other_causes": "Any fast stimulus or stress can switch on many of these genes.",
+   "cannot_tell": "Whether the protein is still being made at 16 h or is only slow to break down.",
+   "confirm": "Measure RNA at the same time points. RNA that has already fallen would point to a stable protein.",
+   "top_genes": [
+    {
+     "gene": "BCL2A1",
+     "fold": 3.131,
+     "course": [
+      2.87,
+      4.06,
+      3.13
+     ]
+    },
+    {
+     "gene": "DUSP2",
+     "fold": 3.085,
+     "course": [
+      2.78,
+      4.03,
+      3.08
+     ]
+    },
+    {
+     "gene": "ZFP36",
+     "fold": 1.777,
+     "course": [
+      3.5,
+      2.62,
+      1.78
+     ]
+    },
+    {
+     "gene": "TGOLN2",
+     "fold": 2.981,
+     "course": [
+      2.49,
+      2.36,
+      2.98
+     ]
+    },
+    {
+     "gene": "FOS",
+     "fold": 2.098,
+     "course": [
+      2.3,
+      2.9,
+      2.1
+     ]
+    },
+    {
+     "gene": "NFKBID",
+     "fold": 2.302,
+     "course": [
+      1.9,
+      2.69,
+      2.3
+     ]
+    },
+    {
+     "gene": "JUNB",
+     "fold": 2.3,
+     "course": [
+      2.08,
+      2.55,
+      2.3
+     ]
+    },
+    {
+     "gene": "TOB2",
+     "fold": 2.204,
+     "course": [
+      2.45,
+      1.88,
+      2.2
+     ]
+    },
+    {
+     "gene": "NEIL3",
+     "fold": 2.352,
+     "course": [
+      1.99,
+      1.6,
+      2.35
+     ]
+    },
+    {
+     "gene": "TNF",
+     "fold": 1.649,
+     "course": [
+      2.28,
+      1.91,
+      1.65
+     ]
+    },
+    {
+     "gene": "TOMM20",
+     "fold": 1.987,
+     "course": [
+      2.09,
+      1.44,
+      1.99
+     ]
+    },
+    {
+     "gene": "MT-ND2",
+     "fold": 1.377,
+     "course": [
+      1.82,
+      1.25,
+      1.38
+     ]
+    }
+   ],
+   "known_genes": [],
+   "repeat": "The timing has not been repeated: the paper's second experiment only has 0 h and 16 h. Of the 14 genes also measured there, 13 (93%) end up on the same side of their starting level at 16 h.",
+   "themes": [
+    {
+     "set": "TNFA signaling via NFKB",
+     "shared": 8,
+     "of": 98,
+     "times_expected": 33.7,
+     "P": 2.7e-11,
+     "FDR": 1.3e-09
+    },
+    {
+     "set": "Estrogen response late",
+     "shared": 3,
+     "of": 75,
+     "times_expected": 16.5,
+     "P": 0.00072,
+     "FDR": 0.018
+    },
+    {
+     "set": "p53 pathway",
+     "shared": 3,
+     "of": 97,
+     "times_expected": 12.8,
+     "P": 0.0015,
+     "FDR": 0.023
+    },
+    {
+     "set": "Hypoxia",
+     "shared": 3,
+     "of": 104,
+     "times_expected": 11.9,
+     "P": 0.0019,
+     "FDR": 0.023
+    },
+    {
+     "set": "IL6 JAK STAT3 signaling",
+     "shared": 2,
+     "of": 38,
+     "times_expected": 21.7,
+     "P": 0.0037,
+     "FDR": 0.037
+    }
+   ],
+   "themes_all_passed": [],
+   "human_check": [],
+   "background": "human/background/tan2017_experiment1.txt",
+   "background_size": 7436,
+   "study": "tan2017",
+   "citation": "Tan H, Yang K, Li Y, et al. Immunity 2017",
+   "pmid": "28285833",
+   "doi": "10.1016/j.immuni.2017.02.010",
+   "data": "Data S6 of the paper (protein intensities)",
+   "genes": [
+    "BCL2A1",
+    "DUSP2",
+    "ZFP36",
+    "TGOLN2",
+    "FOS",
+    "NFKBID",
+    "JUNB",
+    "TOB2",
+    "NEIL3",
+    "TNF",
+    "TOMM20",
+    "MT-ND2",
+    "SUSD6",
+    "JUN",
+    "FN1",
+    "IER5",
+    "XIRP2",
+    "MARCO"
+   ]
+  },
+  {
+   "id": "EP-M-0010",
+   "name": "TAN2017_TCELL_TIME_0hr_2hrNC_8hrUP_16hrNC",
+   "version": 1,
+   "status": "draft",
+   "species": "mouse",
+   "measured_in": "mouse",
+   "topic": "T cell activation",
+   "kind": "Change over time",
+   "question": "Which proteins rise between 2 and 8 hours of T cell activation and then level off?",
+   "cells": "Naive T cells from mice, activated in culture with anti-CD3 and anti-CD28 antibodies",
+   "compared": "each time point with the one before it",
+   "comparison": "time pattern",
+   "molecule": "protein",
+   "method": "TMT mass spectrometry, 2 biological replicates per group",
+   "direction": "Level at 2 h, rises by 8 h, then stays level",
+   "size": 190,
+   "passed": 190,
+   "rule": "Each step is UP or DN at 1.5-fold or more with FDR below 5%, NC below 1.5-fold. Genes with an unclear step are left out; the 200 largest changes are kept",
+   "time_pattern": {
+    "times": [
+     "0hr",
+     "2hr",
+     "8hr",
+     "16hr"
+    ],
+    "code": "0hr_2hrNC_8hrUP_16hrNC",
+    "words": "Level at 2 h, rises by 8 h, then stays level",
+    "typical_course": [
+     1.01,
+     1.71,
+     2.19
+    ]
+   },
+   "means": "The second wave of activation. TNF/NF-kB and inflammatory response genes lead, with the cell cycle starters CCND1 and CCND2, and PD-L1 (CD274).",
+   "other_causes": "Cytokines released by the first activated cells, such as interferon gamma, can raise some of these genes in neighboring cells.",
+   "cannot_tell": "Whether the T cell receptor or a released cytokine caused the rise.",
+   "confirm": "Block cytokine signaling, or look at single cells, to separate the two.",
+   "top_genes": [
+    {
+     "gene": "Mfsd2a",
+     "fold": 7.055,
+     "course": [
+      1.13,
+      5.29,
+      7.05
+     ]
+    },
+    {
+     "gene": "Ccnd2",
+     "fold": 5.385,
+     "course": [
+      1.31,
+      6.68,
+      5.39
+     ]
+    },
+    {
+     "gene": "Slamf1",
+     "fold": 5.61,
+     "course": [
+      1.25,
+      3.92,
+      5.61
+     ]
+    },
+    {
+     "gene": "Gbp2b",
+     "fold": 5.541,
+     "course": [
+      1.45,
+      5.48,
+      5.54
+     ]
+    },
+    {
+     "gene": "Ccnd1",
+     "fold": 3.863,
+     "course": [
+      1.3,
+      5.45,
+      3.86
+     ]
+    },
+    {
+     "gene": "Irf8",
+     "fold": 5.436,
+     "course": [
+      1.09,
+      3.74,
+      5.44
+     ]
+    },
+    {
+     "gene": "Zmynd19",
+     "fold": 4.147,
+     "course": [
+      0.87,
+      2.86,
+      4.15
+     ]
+    },
+    {
+     "gene": "Kdm6b",
+     "fold": 3.385,
+     "course": [
+      1.29,
+      4.58,
+      3.39
+     ]
+    },
+    {
+     "gene": "Cd274",
+     "fold": 4.434,
+     "course": [
+      1.16,
+      3.51,
+      4.43
+     ]
+    },
+    {
+     "gene": "Slfn2",
+     "fold": 3.606,
+     "course": [
+      0.83,
+      2.42,
+      3.61
+     ]
+    },
+    {
+     "gene": "B4galt5",
+     "fold": 4.111,
+     "course": [
+      0.99,
+      2.91,
+      4.11
+     ]
+    },
+    {
+     "gene": "Hmgcr",
+     "fold": 4.124,
+     "course": [
+      1.24,
+      2.94,
+      4.12
+     ]
+    }
+   ],
+   "known_genes": [
+    {
+     "gene": "Cd274",
+     "fold": 4.434,
+     "course": [
+      1.16,
+      3.51,
+      4.43
+     ]
+    }
+   ],
+   "repeat": "The timing has not been repeated: the paper's second experiment only has 0 h and 16 h. Of the 165 genes also measured there, 157 (95%) end up on the same side of their starting level at 16 h.",
+   "themes": [
+    {
+     "set": "TNFA signaling via NFKB",
+     "shared": 17,
+     "of": 97,
+     "times_expected": 7.6,
+     "P": 5.4e-11,
+     "FDR": 2.7e-09
+    },
+    {
+     "set": "Inflammatory response",
+     "shared": 12,
+     "of": 67,
+     "times_expected": 7.8,
+     "P": 3.2e-08,
+     "FDR": 7.9e-07
+    },
+    {
+     "set": "Interferon gamma response",
+     "shared": 11,
+     "of": 127,
+     "times_expected": 3.8,
+     "P": 0.00016,
+     "FDR": 0.0027
+    },
+    {
+     "set": "p53 pathway",
+     "shared": 8,
+     "of": 98,
+     "times_expected": 3.5,
+     "P": 0.0018,
+     "FDR": 0.023
+    },
+    {
+     "set": "MTORC1 signaling",
+     "shared": 10,
+     "of": 155,
+     "times_expected": 2.8,
+     "P": 0.0031,
+     "FDR": 0.027
+    },
+    {
+     "set": "G2M checkpoint",
+     "shared": 9,
+     "of": 131,
+     "times_expected": 3.0,
+     "P": 0.0032,
+     "FDR": 0.027
+    }
+   ],
+   "themes_all_passed": [],
+   "human_check": [],
+   "background": "mouse/background/tan2017_experiment1.txt",
+   "background_size": 8239,
+   "study": "tan2017",
+   "citation": "Tan H, Yang K, Li Y, et al. Immunity 2017",
+   "pmid": "28285833",
+   "doi": "10.1016/j.immuni.2017.02.010",
+   "data": "Data S6 of the paper (protein intensities)",
+   "genes": [
+    "Mfsd2a",
+    "Ccnd2",
+    "Slamf1",
+    "Gbp2b",
+    "Ccnd1",
+    "Irf8",
+    "Zmynd19",
+    "Kdm6b",
+    "Cd274",
+    "Slfn2",
+    "B4galt5",
+    "Hmgcr",
+    "Tamalin",
+    "Slamf7",
+    "Kcna3",
+    "Gbp1",
+    "Itm2a",
+    "Kcna1",
+    "Gbp2",
+    "Rab11fip3",
+    "Gbp5",
+    "Iigp1",
+    "Zwint",
+    "Prnp",
+    "Slc7a1",
+    "Mad2l2",
+    "Fv4",
+    "Txnrd3",
+    "Sema7a",
+    "Gfod2",
+    "Il2rg",
+    "Cox16",
+    "Txnrd1",
+    "Tnfrsf10b",
+    "P4ha1",
+    "Slc3a2",
+    "Map7d1",
+    "Gfod1",
+    "Pole4",
+    "Larp1b",
+    "Pou2af1",
+    "Rrn3",
+    "Gch1",
+    "Mrfap1",
+    "Ppp1r16b",
+    "Tnfsf9",
+    "Nufip2",
+    "Ivns1abp",
+    "Mafg",
+    "Slc7a5",
+    "Rnf187",
+    "Rgs1",
+    "Alyref",
+    "Nr4a3",
+    "Slc23a2",
+    "Icam1",
+    "Ube2s",
+    "Prrc2a",
+    "Dusp5",
+    "Nbr1",
+    "Pprc1",
+    "Ldlr",
+    "Trim44",
+    "Pim1",
+    "Ubap2l",
+    "Sqle",
+    "Sdcbp",
+    "Prelid1",
+    "Sdf4",
+    "Cdr2",
+    "Ddx4",
+    "Rnf11",
+    "Slc39a6",
+    "Notch2",
+    "Cblb",
+    "Bend3",
+    "Gm6588",
+    "Wdr75",
+    "Twsg1",
+    "Mtfr1",
+    "Gga2",
+    "Slc7a6os",
+    "Map1lc3b",
+    "Slc4a7",
+    "Trim58",
+    "Fam134b",
+    "Mat1a",
+    "Cry1",
+    "B3gnt2",
+    "Rfwd3",
+    "Paip2b",
+    "Slc38a1",
+    "Frmd6",
+    "Dhdds",
+    "Cdk18",
+    "Pus7",
+    "Zfp277",
+    "Amica1",
+    "Cldnd1",
+    "Prkci",
+    "Cmtr2",
+    "Tpt1",
+    "Mafk",
+    "Asb6",
+    "Esf1",
+    "Bcorl1",
+    "Ddx10",
+    "Eif5b",
+    "Zfand5",
+    "Atf6b",
+    "Acsl4",
+    "Frmd4b",
+    "Tgfbr1",
+    "Nfkb1",
+    "Relb",
+    "Zfp451",
+    "Hivep1",
+    "Rnf149",
+    "Yrdc",
+    "Ubox5",
+    "Map2k3",
+    "Tgfb1",
+    "Ankrd17",
+    "Gm5117",
+    "H2-T23",
+    "Chpf",
+    "Nfkbib",
+    "Sh3bp2",
+    "Ucp3",
+    "Zfp106",
+    "Hipk1",
+    "Ucp2",
+    "Abhd2",
+    "Gm4951",
+    "Hsd17b7",
+    "Nt5dc3",
+    "Zcchc7",
+    "Ddx3x",
+    "Dgkd",
+    "Id1",
+    "Klhl28",
+    "Dip2b",
+    "Slc38a2",
+    "Ptpn22",
+    "App",
+    "Sik3",
+    "Gm16494",
+    "Samsn1",
+    "Rlim",
+    "Rel",
+    "Nabp1",
+    "Mpp7",
+    "Fam208b",
+    "Nudt10",
+    "Nudt4",
+    "Irgm2",
+    "Sla",
+    "Dot1l",
+    "Jak2",
+    "Tgif1",
+    "Nfkbia",
+    "Aplp2",
+    "Rbbp6",
+    "Suco",
+    "Atxn7l3",
+    "Cdk16",
+    "Katna1",
+    "Ahctf1",
+    "Btbd9",
+    "Mier2",
+    "Rnf19a",
+    "Ftl1",
+    "Lcp2",
+    "Trp53",
+    "Efcab14",
+    "Mapk6",
+    "Notch1",
+    "Cdk17",
+    "Txnrd2",
+    "Cd82",
+    "Usp37",
+    "Pcf11",
+    "Irgm1",
+    "Stk40",
+    "Tgtp1",
+    "Ifggb5",
+    "Tnfaip2",
+    "Tmem185a",
+    "Kdm5b",
+    "Peli2"
+   ]
+  },
+  {
+   "id": "EP-H-0010",
+   "name": "TAN2017_TCELL_TIME_0hr_2hrNC_8hrUP_16hrNC_FROM_MOUSE",
+   "version": 1,
+   "status": "draft",
+   "species": "human",
+   "measured_in": "mouse",
+   "converted_from": "EP-M-0010",
+   "topic": "T cell activation",
+   "kind": "Change over time",
+   "question": "Which proteins rise between 2 and 8 hours of T cell activation and then level off?",
+   "cells": "Naive T cells from mice, activated in culture with anti-CD3 and anti-CD28 antibodies",
+   "compared": "each time point with the one before it",
+   "comparison": "time pattern",
+   "molecule": "protein",
+   "method": "TMT mass spectrometry, 2 biological replicates per group",
+   "direction": "Level at 2 h, rises by 8 h, then stays level",
+   "size": 176,
+   "passed": 190,
+   "mouse_size": 190,
+   "rule": "Each step is UP or DN at 1.5-fold or more with FDR below 5%, NC below 1.5-fold. Genes with an unclear step are left out; the 200 largest changes are kept",
+   "time_pattern": {
+    "times": [
+     "0hr",
+     "2hr",
+     "8hr",
+     "16hr"
+    ],
+    "code": "0hr_2hrNC_8hrUP_16hrNC",
+    "words": "Level at 2 h, rises by 8 h, then stays level",
+    "typical_course": [
+     1.01,
+     1.71,
+     2.19
+    ]
+   },
+   "means": "The second wave of activation. TNF/NF-kB and inflammatory response genes lead, with the cell cycle starters CCND1 and CCND2, and PD-L1 (CD274).",
+   "other_causes": "Cytokines released by the first activated cells, such as interferon gamma, can raise some of these genes in neighboring cells.",
+   "cannot_tell": "Whether the T cell receptor or a released cytokine caused the rise.",
+   "confirm": "Block cytokine signaling, or look at single cells, to separate the two.",
+   "top_genes": [
+    {
+     "gene": "MFSD2A",
+     "fold": 7.055,
+     "course": [
+      1.13,
+      5.29,
+      7.05
+     ]
+    },
+    {
+     "gene": "CCND2",
+     "fold": 5.385,
+     "course": [
+      1.31,
+      6.68,
+      5.39
+     ]
+    },
+    {
+     "gene": "SLAMF1",
+     "fold": 5.61,
+     "course": [
+      1.25,
+      3.92,
+      5.61
+     ]
+    },
+    {
+     "gene": "GBP2",
+     "fold": 5.541,
+     "course": [
+      1.45,
+      5.48,
+      5.54
+     ]
+    },
+    {
+     "gene": "CCND1",
+     "fold": 3.863,
+     "course": [
+      1.3,
+      5.45,
+      3.86
+     ]
+    },
+    {
+     "gene": "IRF8",
+     "fold": 5.436,
+     "course": [
+      1.09,
+      3.74,
+      5.44
+     ]
+    },
+    {
+     "gene": "ZMYND19",
+     "fold": 4.147,
+     "course": [
+      0.87,
+      2.86,
+      4.15
+     ]
+    },
+    {
+     "gene": "KDM6B",
+     "fold": 3.385,
+     "course": [
+      1.29,
+      4.58,
+      3.39
+     ]
+    },
+    {
+     "gene": "CD274",
+     "fold": 4.434,
+     "course": [
+      1.16,
+      3.51,
+      4.43
+     ]
+    },
+    {
+     "gene": "SLFN12",
+     "fold": 3.606,
+     "course": [
+      0.83,
+      2.42,
+      3.61
+     ]
+    },
+    {
+     "gene": "B4GALT5",
+     "fold": 4.111,
+     "course": [
+      0.99,
+      2.91,
+      4.11
+     ]
+    },
+    {
+     "gene": "HMGCR",
+     "fold": 4.124,
+     "course": [
+      1.24,
+      2.94,
+      4.12
+     ]
+    }
+   ],
+   "known_genes": [
+    {
+     "gene": "CD274",
+     "fold": 4.434,
+     "course": [
+      1.16,
+      3.51,
+      4.43
+     ]
+    }
+   ],
+   "repeat": "The timing has not been repeated: the paper's second experiment only has 0 h and 16 h. Of the 165 genes also measured there, 157 (95%) end up on the same side of their starting level at 16 h.",
+   "themes": [
+    {
+     "set": "TNFA signaling via NFKB",
+     "shared": 17,
+     "of": 98,
+     "times_expected": 7.3,
+     "P": 9.1e-11,
+     "FDR": 4.6e-09
+    },
+    {
+     "set": "Inflammatory response",
+     "shared": 12,
+     "of": 68,
+     "times_expected": 7.5,
+     "P": 4.9e-08,
+     "FDR": 1.2e-06
+    },
+    {
+     "set": "Interferon gamma response",
+     "shared": 11,
+     "of": 129,
+     "times_expected": 3.6,
+     "P": 0.00023,
+     "FDR": 0.0038
+    },
+    {
+     "set": "p53 pathway",
+     "shared": 8,
+     "of": 97,
+     "times_expected": 3.5,
+     "P": 0.002,
+     "FDR": 0.025
+    },
+    {
+     "set": "Allograft rejection",
+     "shared": 9,
+     "of": 125,
+     "times_expected": 3.0,
+     "P": 0.0028,
+     "FDR": 0.028
+    },
+    {
+     "set": "MTORC1 signaling",
+     "shared": 10,
+     "of": 154,
+     "times_expected": 2.7,
+     "P": 0.0035,
+     "FDR": 0.029
+    }
+   ],
+   "themes_all_passed": [],
+   "human_check": [],
+   "background": "human/background/tan2017_experiment1.txt",
+   "background_size": 7436,
+   "study": "tan2017",
+   "citation": "Tan H, Yang K, Li Y, et al. Immunity 2017",
+   "pmid": "28285833",
+   "doi": "10.1016/j.immuni.2017.02.010",
+   "data": "Data S6 of the paper (protein intensities)",
+   "genes": [
+    "MFSD2A",
+    "CCND2",
+    "SLAMF1",
+    "GBP2",
+    "CCND1",
+    "IRF8",
+    "ZMYND19",
+    "KDM6B",
+    "CD274",
+    "SLFN12",
+    "B4GALT5",
+    "HMGCR",
+    "TAMALIN",
+    "SLAMF7",
+    "KCNA3",
+    "ITM2A",
+    "KCNA1",
+    "RAB11FIP3",
+    "GBP5",
+    "ZWINT",
+    "PRNP",
+    "SLC7A1",
+    "MAD2L2",
+    "TXNRD3",
+    "SEMA7A",
+    "GFOD2",
+    "IL2RG",
+    "COX16",
+    "TXNRD1",
+    "TNFRSF10A",
+    "P4HA1",
+    "SLC3A2",
+    "MAP7D1",
+    "GFOD1",
+    "POLE4",
+    "LARP1B",
+    "POU2AF1",
+    "RRN3",
+    "GCH1",
+    "MRFAP1",
+    "PPP1R16B",
+    "TNFSF9",
+    "NUFIP2",
+    "IVNS1ABP",
+    "MAFG",
+    "SLC7A5",
+    "RNF187",
+    "RGS1",
+    "ALYREF",
+    "NR4A3",
+    "SLC23A2",
+    "ICAM1",
+    "UBE2S",
+    "PRRC2A",
+    "DUSP5",
+    "NBR1",
+    "PPRC1",
+    "LDLR",
+    "TRIM44",
+    "PIM1",
+    "UBAP2L",
+    "SQLE",
+    "SDCBP",
+    "PRELID1",
+    "SDF4",
+    "CDR2",
+    "DDX4",
+    "RNF11",
+    "SLC39A6",
+    "NOTCH2",
+    "CBLB",
+    "BEND3",
+    "WDR75",
+    "TWSG1",
+    "MTFR1",
+    "GGA2",
+    "SLC7A6OS",
+    "MAP1LC3B",
+    "SLC4A7",
+    "TRIM58",
+    "MAT1A",
+    "CRY1",
+    "B3GNT2",
+    "RFWD3",
+    "PAIP2B",
+    "SLC38A1",
+    "FRMD6",
+    "DHDDS",
+    "CDK18",
+    "PUS7",
+    "ZNF277",
+    "CLDND1",
+    "PRKCI",
+    "CMTR2",
+    "TPT1",
+    "MAFK",
+    "ASB6",
+    "ESF1",
+    "BCORL1",
+    "DDX10",
+    "EIF5B",
+    "ZFAND5",
+    "ATF6B",
+    "ACSL4",
+    "FRMD4B",
+    "TGFBR1",
+    "NFKB1",
+    "RELB",
+    "ZNF451",
+    "HIVEP1",
+    "RNF149",
+    "YRDC",
+    "UBOX5",
+    "MAP2K3",
+    "TGFB1",
+    "ANKRD17",
+    "HLA-E",
+    "CHPF",
+    "NFKBIB",
+    "SH3BP2",
+    "UCP3",
+    "ZNF106",
+    "HIPK1",
+    "UCP2",
+    "ABHD2",
+    "HSD17B7",
+    "NT5DC3",
+    "ZCCHC7",
+    "DDX3X",
+    "DGKD",
+    "ID1",
+    "KLHL28",
+    "DIP2B",
+    "SLC38A2",
+    "PTPN22",
+    "APP",
+    "SIK3",
+    "SAMSN1",
+    "RLIM",
+    "REL",
+    "NABP1",
+    "MPP7",
+    "NUDT11",
+    "NUDT4",
+    "IRGM",
+    "SLA",
+    "DOT1L",
+    "JAK2",
+    "TGIF1",
+    "NFKBIA",
+    "APLP2",
+    "RBBP6",
+    "SUCO",
+    "ATXN7L3",
+    "CDK16",
+    "KATNA1",
+    "AHCTF1",
+    "BTBD9",
+    "MIER2",
+    "RNF19A",
+    "FTL",
+    "LCP2",
+    "TP53",
+    "EFCAB14",
+    "MAPK6",
+    "NOTCH1",
+    "CDK17",
+    "TXNRD2",
+    "CD82",
+    "USP37",
+    "PCF11",
+    "STK40",
+    "TNFAIP2",
+    "TMEM185A",
+    "KDM5B",
+    "PELI2"
+   ]
+  },
+  {
+   "id": "EP-M-0011",
+   "name": "TAN2017_TCELL_TIME_0hr_2hrNC_8hrUP_16hrUP",
+   "version": 1,
+   "status": "draft",
+   "species": "mouse",
+   "measured_in": "mouse",
+   "topic": "T cell activation",
+   "kind": "Change over time",
+   "question": "Which proteins keep rising from 2 to 16 hours of T cell activation?",
+   "cells": "Naive T cells from mice, activated in culture with anti-CD3 and anti-CD28 antibodies",
+   "compared": "each time point with the one before it",
+   "comparison": "time pattern",
+   "molecule": "protein",
+   "method": "TMT mass spectrometry, 2 biological replicates per group",
+   "direction": "Level at 2 h, rises by 8 h and keeps rising to 16 h",
+   "size": 183,
+   "passed": 183,
+   "rule": "Each step is UP or DN at 1.5-fold or more with FDR below 5%, NC below 1.5-fold. Genes with an unclear step are left out; the 200 largest changes are kept",
+   "time_pattern": {
+    "times": [
+     "0hr",
+     "2hr",
+     "8hr",
+     "16hr"
+    ],
+    "code": "0hr_2hrNC_8hrUP_16hrUP",
+    "words": "Level at 2 h, rises by 8 h and keeps rising to 16 h",
+    "typical_course": [
+     0.98,
+     1.73,
+     3.44
+    ]
+   },
+   "means": "The growth program. MYC targets and IL-2/STAT5 signaling lead, as cells build up the machinery to grow. PD-1 follows this course as well.",
+   "other_causes": "Other fast-growing cells, including tumor cells, share the MYC part of this set.",
+   "cannot_tell": "Where the rise ends: the study stops at 16 h. PD-1 is here because of activation; that is not evidence of exhaustion.",
+   "confirm": "Look at later time points, and check for cell division with E2F targets.",
+   "top_genes": [
+    {
+     "gene": "Spry1",
+     "fold": 13.372,
+     "course": [
+      1.0,
+      7.12,
+      13.37
+     ]
+    },
+    {
+     "gene": "Fosl1",
+     "fold": 11.214,
+     "course": [
+      1.05,
+      3.59,
+      11.21
+     ]
+    },
+    {
+     "gene": "Tnfsf8",
+     "fold": 10.573,
+     "course": [
+      1.03,
+      6.28,
+      10.57
+     ]
+    },
+    {
+     "gene": "Crabp2",
+     "fold": 9.859,
+     "course": [
+      1.07,
+      1.8,
+      9.86
+     ]
+    },
+    {
+     "gene": "Odc1",
+     "fold": 9.693,
+     "course": [
+      1.01,
+      4.49,
+      9.69
+     ]
+    },
+    {
+     "gene": "Lyar",
+     "fold": 7.758,
+     "course": [
+      0.91,
+      2.37,
+      7.76
+     ]
+    },
+    {
+     "gene": "Amd1",
+     "fold": 8.529,
+     "course": [
+      1.01,
+      4.24,
+      8.53
+     ]
+    },
+    {
+     "gene": "Gm14214",
+     "fold": 6.559,
+     "course": [
+      0.81,
+      1.73,
+      6.56
+     ]
+    },
+    {
+     "gene": "Irf4",
+     "fold": 8.081,
+     "course": [
+      1.2,
+      5.3,
+      8.08
+     ]
+    },
+    {
+     "gene": "Gm4877",
+     "fold": 7.553,
+     "course": [
+      0.94,
+      2.21,
+      7.55
+     ]
+    },
+    {
+     "gene": "Pdcd1",
+     "fold": 7.948,
+     "course": [
+      1.25,
+      4.66,
+      7.95
+     ]
+    },
+    {
+     "gene": "Psmb5",
+     "fold": 7.912,
+     "course": [
+      1.04,
+      2.72,
+      7.91
+     ]
+    }
+   ],
+   "known_genes": [
+    {
+     "gene": "Pdcd1",
+     "fold": 7.948,
+     "course": [
+      1.25,
+      4.66,
+      7.95
+     ]
+    },
+    {
+     "gene": "Hk2",
+     "fold": 2.66,
+     "course": [
+      0.98,
+      1.66,
+      2.66
+     ]
+    }
+   ],
+   "repeat": "The timing has not been repeated: the paper's second experiment only has 0 h and 16 h. Of the 174 genes also measured there, 171 (98%) end up on the same side of their starting level at 16 h.",
+   "themes": [
+    {
+     "set": "MYC targets V2",
+     "shared": 12,
+     "of": 56,
+     "times_expected": 9.6,
+     "P": 2.4e-09,
+     "FDR": 1.2e-07
+    },
+    {
+     "set": "IL2 STAT5 signaling",
+     "shared": 11,
+     "of": 104,
+     "times_expected": 4.8,
+     "P": 1.8e-05,
+     "FDR": 0.00045
+    },
+    {
+     "set": "MYC targets V1",
+     "shared": 12,
+     "of": 184,
+     "times_expected": 2.9,
+     "P": 0.00079,
+     "FDR": 0.013
+    }
+   ],
+   "themes_all_passed": [],
+   "human_check": [],
+   "background": "mouse/background/tan2017_experiment1.txt",
+   "background_size": 8239,
+   "study": "tan2017",
+   "citation": "Tan H, Yang K, Li Y, et al. Immunity 2017",
+   "pmid": "28285833",
+   "doi": "10.1016/j.immuni.2017.02.010",
+   "data": "Data S6 of the paper (protein intensities)",
+   "genes": [
+    "Spry1",
+    "Fosl1",
+    "Tnfsf8",
+    "Crabp2",
+    "Odc1",
+    "Lyar",
+    "Amd1",
+    "Gm14214",
+    "Irf4",
+    "Gm4877",
+    "Pdcd1",
+    "Psmb5",
+    "Rpl14",
+    "Hmgcs1",
+    "Gm5428",
+    "Pou2f2",
+    "Rpl6",
+    "Fam195a",
+    "Ybx3",
+    "Rsl1d1",
+    "Plscr1",
+    "Tfrc",
+    "Gm10269",
+    "Rpl35",
+    "Rpl8",
+    "Bsg",
+    "Rpl7a",
+    "Gm4978",
+    "Pabpc4l",
+    "Hpdl",
+    "Slc29a2",
+    "Timm17a",
+    "Rrs1",
+    "Gramd1b",
+    "Cyp51a1",
+    "Nsa2",
+    "Rps6",
+    "Rsl24d1",
+    "Rpl37a",
+    "Slc1a5",
+    "Slfn4",
+    "Gm6096",
+    "Rps23",
+    "Ftsj3",
+    "Kct2",
+    "Gnl3l",
+    "Kpna2",
+    "Slc6a6",
+    "Hmgcs2",
+    "Bcat1",
+    "Rpl4",
+    "Utp14a",
+    "Rpl29",
+    "Ak6",
+    "Alpl",
+    "Gm10709",
+    "Ubap2",
+    "Rpl23a",
+    "Gltscr2",
+    "Cks1b",
+    "Nop2",
+    "Gm3550",
+    "Ybx2",
+    "Cd3eap",
+    "Aebp2",
+    "Alcam",
+    "Rps8",
+    "Tdg",
+    "Larp4",
+    "Pinx1",
+    "Gm8444",
+    "Krr1",
+    "Igf1r",
+    "Gm5218",
+    "Rpl7",
+    "Nifk",
+    "Akap1",
+    "Rps25",
+    "Gnl2",
+    "Rpl13",
+    "Ncs1",
+    "Rpl27a",
+    "Slc7a6",
+    "Pabpc4",
+    "Ttc27",
+    "Slfn3",
+    "Ppan",
+    "Cdca7",
+    "Gm10110",
+    "Rpl19",
+    "1810022K09Rik",
+    "Serbp1",
+    "Rpl36a",
+    "Mybbp1a",
+    "Marcksl1",
+    "Eea1",
+    "Rilpl2",
+    "Tbx21",
+    "Gpatch4",
+    "Rpl24",
+    "Slc19a1",
+    "Idi1",
+    "Ybx1",
+    "Shq1",
+    "Cluh",
+    "Desi2",
+    "Rpl27",
+    "Bst2",
+    "Aen",
+    "Naf1",
+    "Tstd2",
+    "Iap",
+    "Colgalt1",
+    "Utp3",
+    "Ltv1",
+    "D8Ertd738e",
+    "Ccdc86",
+    "Chtop",
+    "Farp2",
+    "Ddx27",
+    "Znhit6",
+    "Rrp12",
+    "Gm17430",
+    "Noc3l",
+    "Slc5a6",
+    "Caprin1",
+    "Nop16",
+    "Rpl3",
+    "Gabarapl2",
+    "Slc16a1",
+    "Txndc9",
+    "Pisd",
+    "Cdk4",
+    "Acbd6",
+    "Rps7",
+    "Slbp",
+    "Slc29a1",
+    "Ccrn4l",
+    "Gnl3",
+    "Uck2",
+    "Dctd",
+    "Usp1",
+    "Zc3h15",
+    "Dnmt3b",
+    "Slc12a2",
+    "Rrp1b",
+    "Usp36",
+    "Rpl32",
+    "Grpel2",
+    "Ddx49",
+    "Csde1",
+    "Nufip1",
+    "Far1",
+    "Klhdc4",
+    "Gm12666",
+    "Tarbp1",
+    "Hk2",
+    "Lss",
+    "Smn1",
+    "Shmt1",
+    "Gm9493",
+    "Dnmt3a",
+    "Sssca1",
+    "Btf3",
+    "Slc35f2",
+    "Nolc1",
+    "Etnk1",
+    "Nfkb2",
+    "Sh3rf3",
+    "Sdad1",
+    "Timm23",
+    "Spin4",
+    "Aamp",
+    "Polr1b",
+    "Pes1",
+    "Ipo7",
+    "Rrbp1",
+    "Txlna",
+    "Spata5",
+    "Riok2",
+    "Ythdf2",
+    "Hsph1",
+    "Slc25a33"
+   ]
+  },
+  {
+   "id": "EP-H-0011",
+   "name": "TAN2017_TCELL_TIME_0hr_2hrNC_8hrUP_16hrUP_FROM_MOUSE",
+   "version": 1,
+   "status": "draft",
+   "species": "human",
+   "measured_in": "mouse",
+   "converted_from": "EP-M-0011",
+   "topic": "T cell activation",
+   "kind": "Change over time",
+   "question": "Which proteins keep rising from 2 to 16 hours of T cell activation?",
+   "cells": "Naive T cells from mice, activated in culture with anti-CD3 and anti-CD28 antibodies",
+   "compared": "each time point with the one before it",
+   "comparison": "time pattern",
+   "molecule": "protein",
+   "method": "TMT mass spectrometry, 2 biological replicates per group",
+   "direction": "Level at 2 h, rises by 8 h and keeps rising to 16 h",
+   "size": 160,
+   "passed": 183,
+   "mouse_size": 183,
+   "rule": "Each step is UP or DN at 1.5-fold or more with FDR below 5%, NC below 1.5-fold. Genes with an unclear step are left out; the 200 largest changes are kept",
+   "time_pattern": {
+    "times": [
+     "0hr",
+     "2hr",
+     "8hr",
+     "16hr"
+    ],
+    "code": "0hr_2hrNC_8hrUP_16hrUP",
+    "words": "Level at 2 h, rises by 8 h and keeps rising to 16 h",
+    "typical_course": [
+     0.98,
+     1.73,
+     3.44
+    ]
+   },
+   "means": "The growth program. MYC targets and IL-2/STAT5 signaling lead, as cells build up the machinery to grow. PD-1 follows this course as well.",
+   "other_causes": "Other fast-growing cells, including tumor cells, share the MYC part of this set.",
+   "cannot_tell": "Where the rise ends: the study stops at 16 h. PD-1 is here because of activation; that is not evidence of exhaustion.",
+   "confirm": "Look at later time points, and check for cell division with E2F targets.",
+   "top_genes": [
+    {
+     "gene": "SPRY1",
+     "fold": 13.372,
+     "course": [
+      1.0,
+      7.12,
+      13.37
+     ]
+    },
+    {
+     "gene": "FOSL1",
+     "fold": 11.214,
+     "course": [
+      1.05,
+      3.59,
+      11.21
+     ]
+    },
+    {
+     "gene": "TNFSF8",
+     "fold": 10.573,
+     "course": [
+      1.03,
+      6.28,
+      10.57
+     ]
+    },
+    {
+     "gene": "CRABP2",
+     "fold": 9.859,
+     "course": [
+      1.07,
+      1.8,
+      9.86
+     ]
+    },
+    {
+     "gene": "ODC1",
+     "fold": 9.693,
+     "course": [
+      1.01,
+      4.49,
+      9.69
+     ]
+    },
+    {
+     "gene": "LYAR",
+     "fold": 7.758,
+     "course": [
+      0.91,
+      2.37,
+      7.76
+     ]
+    },
+    {
+     "gene": "AMD1",
+     "fold": 8.529,
+     "course": [
+      1.01,
+      4.24,
+      8.53
+     ]
+    },
+    {
+     "gene": "IRF4",
+     "fold": 8.081,
+     "course": [
+      1.2,
+      5.3,
+      8.08
+     ]
+    },
+    {
+     "gene": "PDCD1",
+     "fold": 7.948,
+     "course": [
+      1.25,
+      4.66,
+      7.95
+     ]
+    },
+    {
+     "gene": "PSMB5",
+     "fold": 7.912,
+     "course": [
+      1.04,
+      2.72,
+      7.91
+     ]
+    },
+    {
+     "gene": "RPL14",
+     "fold": 7.098,
+     "course": [
+      1.0,
+      1.93,
+      7.1
+     ]
+    },
+    {
+     "gene": "HMGCS1",
+     "fold": 7.061,
+     "course": [
+      1.13,
+      2.65,
+      7.06
+     ]
+    }
+   ],
+   "known_genes": [
+    {
+     "gene": "PDCD1",
+     "fold": 7.948,
+     "course": [
+      1.25,
+      4.66,
+      7.95
+     ]
+    },
+    {
+     "gene": "HK2",
+     "fold": 2.66,
+     "course": [
+      0.98,
+      1.66,
+      2.66
+     ]
+    }
+   ],
+   "repeat": "The timing has not been repeated: the paper's second experiment only has 0 h and 16 h. Of the 174 genes also measured there, 171 (98%) end up on the same side of their starting level at 16 h.",
+   "themes": [
+    {
+     "set": "MYC targets V2",
+     "shared": 12,
+     "of": 55,
+     "times_expected": 10.1,
+     "P": 1.3e-09,
+     "FDR": 6.4e-08
+    },
+    {
+     "set": "IL2 STAT5 signaling",
+     "shared": 11,
+     "of": 104,
+     "times_expected": 4.9,
+     "P": 1.3e-05,
+     "FDR": 0.00032
+    },
+    {
+     "set": "MYC targets V1",
+     "shared": 13,
+     "of": 192,
+     "times_expected": 3.1,
+     "P": 0.00024,
+     "FDR": 0.004
+    },
+    {
+     "set": "E2F targets",
+     "shared": 10,
+     "of": 153,
+     "times_expected": 3.0,
+     "P": 0.0016,
+     "FDR": 0.021
+    },
+    {
+     "set": "Cholesterol homeostasis",
+     "shared": 5,
+     "of": 49,
+     "times_expected": 4.7,
+     "P": 0.0038,
+     "FDR": 0.038
+    },
+    {
+     "set": "MTORC1 signaling",
+     "shared": 9,
+     "of": 154,
+     "times_expected": 2.7,
+     "P": 0.0059,
+     "FDR": 0.049
+    }
+   ],
+   "themes_all_passed": [],
+   "human_check": [],
+   "background": "human/background/tan2017_experiment1.txt",
+   "background_size": 7436,
+   "study": "tan2017",
+   "citation": "Tan H, Yang K, Li Y, et al. Immunity 2017",
+   "pmid": "28285833",
+   "doi": "10.1016/j.immuni.2017.02.010",
+   "data": "Data S6 of the paper (protein intensities)",
+   "genes": [
+    "SPRY1",
+    "FOSL1",
+    "TNFSF8",
+    "CRABP2",
+    "ODC1",
+    "LYAR",
+    "AMD1",
+    "IRF4",
+    "PDCD1",
+    "PSMB5",
+    "RPL14",
+    "HMGCS1",
+    "POU2F2",
+    "RPL6",
+    "YBX3",
+    "RSL1D1",
+    "PLSCR1",
+    "TFRC",
+    "RPL35",
+    "RPL8",
+    "BSG",
+    "RPL7A",
+    "PABPC4L",
+    "HPDL",
+    "SLC29A2",
+    "TIMM17A",
+    "RRS1",
+    "GRAMD1B",
+    "NSA2",
+    "RPS6",
+    "RSL24D1",
+    "RPL37A",
+    "SLC1A5",
+    "RPS23",
+    "FTSJ3",
+    "GNL3L",
+    "KPNA2",
+    "SLC6A6",
+    "HMGCS2",
+    "BCAT1",
+    "RPL4",
+    "UTP14A",
+    "RPL29",
+    "AK6",
+    "ALPL",
+    "UBAP2",
+    "RPL23A",
+    "CKS1B",
+    "NOP2",
+    "YBX2",
+    "POLR1G",
+    "AEBP2",
+    "ALCAM",
+    "RPS8",
+    "TDG",
+    "LARP4",
+    "PINX1",
+    "KRR1",
+    "IGF1R",
+    "RPL7",
+    "NIFK",
+    "AKAP1",
+    "RPS25",
+    "GNL2",
+    "RPL13",
+    "NCS1",
+    "RPL27A",
+    "SLC7A6",
+    "PABPC4",
+    "TTC27",
+    "SLFN12",
+    "PPAN",
+    "CDCA7",
+    "RPL19",
+    "SERBP1",
+    "RPL36A",
+    "MYBBP1A",
+    "MARCKSL1",
+    "EEA1",
+    "RILPL2",
+    "TBX21",
+    "GPATCH4",
+    "RPL24",
+    "SLC19A1",
+    "IDI1",
+    "YBX1",
+    "SHQ1",
+    "CLUH",
+    "DESI2",
+    "RPL27",
+    "BST2",
+    "AEN",
+    "NAF1",
+    "TSTD2",
+    "COLGALT1",
+    "UTP3",
+    "LTV1",
+    "C19orf53",
+    "CCDC86",
+    "CHTOP",
+    "FARP2",
+    "DDX27",
+    "ZNHIT6",
+    "RRP12",
+    "NOC3L",
+    "SLC5A6",
+    "CAPRIN1",
+    "NOP16",
+    "RPL3",
+    "GABARAPL2",
+    "SLC16A1",
+    "TXNDC9",
+    "PISD",
+    "CDK4",
+    "LHX4-AS1",
+    "RPS7",
+    "SLBP",
+    "SLC29A1",
+    "GNL3",
+    "UCK2",
+    "DCTD",
+    "USP1",
+    "ZC3H15",
+    "DNMT3B",
+    "SLC12A2",
+    "RRP1B",
+    "USP36",
+    "RPL32",
+    "GRPEL2",
+    "DDX49",
+    "CSDE1",
+    "NUFIP1",
+    "FAR1",
+    "KLHDC4",
+    "TARBP1",
+    "HK2",
+    "LSS",
+    "SMN1",
+    "SHMT1",
+    "DNMT3A",
+    "BTF3",
+    "SLC35F2",
+    "NOLC1",
+    "ETNK1",
+    "NFKB2",
+    "SH3RF3",
+    "SDAD1",
+    "TIMM23",
+    "SPIN4",
+    "AAMP",
+    "POLR1B",
+    "PES1",
+    "IPO7",
+    "RRBP1",
+    "TXLNA",
+    "SPATA5",
+    "RIOK2",
+    "YTHDF2",
+    "HSPH1",
+    "SLC25A33"
+   ]
+  },
+  {
+   "id": "EP-M-0012",
+   "name": "TAN2017_TCELL_TIME_0hr_2hrNC_8hrNC_16hrUP",
+   "version": 1,
+   "status": "draft",
+   "species": "mouse",
+   "measured_in": "mouse",
+   "topic": "T cell activation",
+   "kind": "Change over time",
+   "question": "Which proteins only rise after 8 hours of T cell activation?",
+   "cells": "Naive T cells from mice, activated in culture with anti-CD3 and anti-CD28 antibodies",
+   "compared": "each time point with the one before it",
+   "comparison": "time pattern",
+   "molecule": "protein",
+   "method": "TMT mass spectrometry, 2 biological replicates per group",
+   "direction": "Level until 8 h, then rises by 16 h",
+   "size": 200,
+   "passed": 338,
+   "rule": "Each step is UP or DN at 1.5-fold or more with FDR below 5%, NC below 1.5-fold. Genes with an unclear step are left out; the 200 largest changes are kept",
+   "time_pattern": {
+    "times": [
+     "0hr",
+     "2hr",
+     "8hr",
+     "16hr"
+    ],
+    "code": "0hr_2hrNC_8hrNC_16hrUP",
+    "words": "Level until 8 h, then rises by 16 h",
+    "typical_course": [
+     1.02,
+     1.33,
+     2.36
+    ]
+   },
+   "means": "Late changes as cells prepare to divide. In the full list, E2F targets are the clearest theme (DNA copying), and several histones and ribosomal proteins rise.",
+   "other_causes": "Any cell that starts to divide shows much of this set, so a match does not point to T cells or to activation by itself.",
+   "cannot_tell": "Whether the cells have divided yet.",
+   "confirm": "Measure DNA copying or cell division directly.",
+   "top_genes": [
+    {
+     "gene": "Crabp1",
+     "fold": 7.121,
+     "course": [
+      1.03,
+      1.51,
+      7.12
+     ]
+    },
+    {
+     "gene": "Pros1",
+     "fold": 5.443,
+     "course": [
+      1.03,
+      1.49,
+      5.44
+     ]
+    },
+    {
+     "gene": "Rpf2",
+     "fold": 4.749,
+     "course": [
+      1.06,
+      1.53,
+      4.75
+     ]
+    },
+    {
+     "gene": "Lag3",
+     "fold": 4.645,
+     "course": [
+      1.08,
+      1.27,
+      4.64
+     ]
+    },
+    {
+     "gene": "Rpl26",
+     "fold": 4.296,
+     "course": [
+      1.26,
+      1.75,
+      4.3
+     ]
+    },
+    {
+     "gene": "Utp11l",
+     "fold": 4.224,
+     "course": [
+      1.23,
+      1.2,
+      4.22
+     ]
+    },
+    {
+     "gene": "Rpl34",
+     "fold": 4.065,
+     "course": [
+      1.13,
+      1.58,
+      4.07
+     ]
+    },
+    {
+     "gene": "Rpl28",
+     "fold": 4.045,
+     "course": [
+      1.24,
+      1.68,
+      4.04
+     ]
+    },
+    {
+     "gene": "Orc6",
+     "fold": 3.353,
+     "course": [
+      0.84,
+      1.24,
+      3.35
+     ]
+    },
+    {
+     "gene": "Hist1h1a",
+     "fold": 3.891,
+     "course": [
+      1.18,
+      1.74,
+      3.89
+     ]
+    },
+    {
+     "gene": "Hist1h1e",
+     "fold": 3.826,
+     "course": [
+      1.27,
+      1.78,
+      3.83
+     ]
+    },
+    {
+     "gene": "Hist1h1d",
+     "fold": 3.756,
+     "course": [
+      1.28,
+      1.77,
+      3.76
+     ]
+    }
+   ],
+   "known_genes": [],
+   "repeat": "The timing has not been repeated: the paper's second experiment only has 0 h and 16 h. Of the 188 genes also measured there, 176 (94%) end up on the same side of their starting level at 16 h.",
+   "themes": [],
+   "themes_all_passed": [
+    {
+     "set": "E2F targets",
+     "shared": 19,
+     "of": 152,
+     "times_expected": 3.0,
+     "P": 1.3e-05,
+     "FDR": 0.00066
+    },
+    {
+     "set": "MYC targets V2",
+     "shared": 9,
+     "of": 56,
+     "times_expected": 3.9,
+     "P": 0.00041,
+     "FDR": 0.01
+    },
+    {
+     "set": "MYC targets V1",
+     "shared": 17,
+     "of": 184,
+     "times_expected": 2.3,
+     "P": 0.0014,
+     "FDR": 0.024
+    }
+   ],
+   "human_check": [],
+   "background": "mouse/background/tan2017_experiment1.txt",
+   "background_size": 8239,
+   "study": "tan2017",
+   "citation": "Tan H, Yang K, Li Y, et al. Immunity 2017",
+   "pmid": "28285833",
+   "doi": "10.1016/j.immuni.2017.02.010",
+   "data": "Data S6 of the paper (protein intensities)",
+   "genes": [
+    "Crabp1",
+    "Pros1",
+    "Rpf2",
+    "Lag3",
+    "Rpl26",
+    "Utp11l",
+    "Rpl34",
+    "Rpl28",
+    "Orc6",
+    "Hist1h1a",
+    "Hist1h1e",
+    "Hist1h1d",
+    "Hist1h1c",
+    "Fyttd1",
+    "Rpl31",
+    "Phactr2",
+    "Gm10126",
+    "Rps29",
+    "Ddx54",
+    "Hist1h1b",
+    "Ddx18",
+    "Srfbp1",
+    "Lad1",
+    "Abt1",
+    "Uhrf1",
+    "Tnfrsf4",
+    "Rpl21",
+    "Wdr46",
+    "Cd200",
+    "Gtpbp4",
+    "Gtf2e2",
+    "Fpgs",
+    "Utp14b",
+    "Fam207a",
+    "Rpl22",
+    "Rpl23",
+    "Brix1",
+    "Rps3a1",
+    "Dnajc15",
+    "Rpl38",
+    "Gm8225",
+    "Plod3",
+    "Rrp7a",
+    "H1f0",
+    "Ddx21",
+    "Cdk6",
+    "Ddx24",
+    "Otud5",
+    "Gm6576",
+    "Zcchc9",
+    "Rexo4",
+    "Hirip3",
+    "Znhit3",
+    "Ccdc50",
+    "Ninl",
+    "Rps24",
+    "Gm4889",
+    "Ebna1bp2",
+    "Rps26",
+    "Kdelc1",
+    "Gm26938",
+    "Nol10",
+    "Rpl39",
+    "Rps14",
+    "Il12rb1",
+    "Upf3b",
+    "Gm18025",
+    "Dhcr24",
+    "Chek1",
+    "Ecd",
+    "Ddx56",
+    "Mak16",
+    "Nol9",
+    "Rps2",
+    "Dusp11",
+    "Gm5786",
+    "Jund",
+    "Mkln1",
+    "Pcna",
+    "Eef1g",
+    "Rpl5",
+    "Dcaf13",
+    "Rnf168",
+    "Hspbp1",
+    "Rps15",
+    "Rnf219",
+    "Mea1",
+    "Rps19bp1",
+    "Pomp",
+    "Elovl1",
+    "Cars1",
+    "Heatr3",
+    "Rpl30",
+    "Hells",
+    "Fasn",
+    "Wee1",
+    "Ak4",
+    "Nudt1",
+    "Larp7",
+    "Rpl36",
+    "Dnajc2",
+    "Bhlhe40",
+    "Ung",
+    "Tmem199",
+    "Eef1b2",
+    "Pmvk",
+    "Srp14",
+    "Ubiad1",
+    "Eef1b",
+    "Tacc2",
+    "Clptm1",
+    "Mrpl20",
+    "Rrm2",
+    "Asns",
+    "Utp20",
+    "Tsr3",
+    "Ddx52",
+    "Swi5",
+    "Ankrd52",
+    "Rpl22l1",
+    "Ssb",
+    "Dut",
+    "Psat1",
+    "Nmd3",
+    "Kiaa0922",
+    "Vcpkmt",
+    "Shmt2",
+    "Tma16",
+    "Knop1",
+    "Serf1",
+    "Rnf8",
+    "Isg20l2",
+    "Hat1",
+    "Vhl",
+    "Tmem164",
+    "Tmem97",
+    "Cdc123",
+    "Eif4enif1",
+    "Rad51d",
+    "Nol7",
+    "Utp18",
+    "Znf593",
+    "Mapre2",
+    "Srm",
+    "Rpl3l",
+    "Pole",
+    "Dhps",
+    "Bms1",
+    "Mrpl34",
+    "Mettl5",
+    "Malsu1",
+    "Ncln",
+    "Rbm19",
+    "Top1",
+    "Ift20",
+    "Lsg1",
+    "Slc16a10",
+    "Rasgrf1",
+    "Sfr1",
+    "Rbm28",
+    "Cbwd1",
+    "Apopt1",
+    "Ccdc97",
+    "Mrps33",
+    "Fam86",
+    "Rps17",
+    "Znf22",
+    "Gzmb",
+    "Fdft1",
+    "Jade3",
+    "Ktn1",
+    "Dohh",
+    "Mphosph10",
+    "Cebpz",
+    "Ipo5",
+    "Nop14",
+    "Nap1l1",
+    "Lias",
+    "Id3",
+    "Alk",
+    "Eapp",
+    "Grsf1",
+    "Entpd6",
+    "Smyd2",
+    "Pla2g6",
+    "Dhx33",
+    "Gm10242",
+    "Mrps12",
+    "Rbm34",
+    "Rps27",
+    "Acaca",
+    "Znrd1",
+    "Umps",
+    "Rrp36",
+    "Taf1d",
+    "Iars",
+    "Noc2l",
+    "Rnf10",
+    "Psmg3",
+    "Polr2f"
+   ]
+  },
+  {
+   "id": "EP-H-0012",
+   "name": "TAN2017_TCELL_TIME_0hr_2hrNC_8hrNC_16hrUP_FROM_MOUSE",
+   "version": 1,
+   "status": "draft",
+   "species": "human",
+   "measured_in": "mouse",
+   "converted_from": "EP-M-0012",
+   "topic": "T cell activation",
+   "kind": "Change over time",
+   "question": "Which proteins only rise after 8 hours of T cell activation?",
+   "cells": "Naive T cells from mice, activated in culture with anti-CD3 and anti-CD28 antibodies",
+   "compared": "each time point with the one before it",
+   "comparison": "time pattern",
+   "molecule": "protein",
+   "method": "TMT mass spectrometry, 2 biological replicates per group",
+   "direction": "Level until 8 h, then rises by 16 h",
+   "size": 176,
+   "passed": 338,
+   "mouse_size": 200,
+   "rule": "Each step is UP or DN at 1.5-fold or more with FDR below 5%, NC below 1.5-fold. Genes with an unclear step are left out; the 200 largest changes are kept",
+   "time_pattern": {
+    "times": [
+     "0hr",
+     "2hr",
+     "8hr",
+     "16hr"
+    ],
+    "code": "0hr_2hrNC_8hrNC_16hrUP",
+    "words": "Level until 8 h, then rises by 16 h",
+    "typical_course": [
+     1.02,
+     1.33,
+     2.36
+    ]
+   },
+   "means": "Late changes as cells prepare to divide. In the full list, E2F targets are the clearest theme (DNA copying), and several histones and ribosomal proteins rise.",
+   "other_causes": "Any cell that starts to divide shows much of this set, so a match does not point to T cells or to activation by itself.",
+   "cannot_tell": "Whether the cells have divided yet.",
+   "confirm": "Measure DNA copying or cell division directly.",
+   "top_genes": [
+    {
+     "gene": "CRABP1",
+     "fold": 7.121,
+     "course": [
+      1.03,
+      1.51,
+      7.12
+     ]
+    },
+    {
+     "gene": "PROS1",
+     "fold": 5.443,
+     "course": [
+      1.03,
+      1.49,
+      5.44
+     ]
+    },
+    {
+     "gene": "RPF2",
+     "fold": 4.749,
+     "course": [
+      1.06,
+      1.53,
+      4.75
+     ]
+    },
+    {
+     "gene": "LAG3",
+     "fold": 4.645,
+     "course": [
+      1.08,
+      1.27,
+      4.64
+     ]
+    },
+    {
+     "gene": "RPL26",
+     "fold": 4.296,
+     "course": [
+      1.26,
+      1.75,
+      4.3
+     ]
+    },
+    {
+     "gene": "RPL34",
+     "fold": 4.065,
+     "course": [
+      1.13,
+      1.58,
+      4.07
+     ]
+    },
+    {
+     "gene": "RPL28",
+     "fold": 4.045,
+     "course": [
+      1.24,
+      1.68,
+      4.04
+     ]
+    },
+    {
+     "gene": "ORC6",
+     "fold": 3.353,
+     "course": [
+      0.84,
+      1.24,
+      3.35
+     ]
+    },
+    {
+     "gene": "FYTTD1",
+     "fold": 3.719,
+     "course": [
+      1.11,
+      1.3,
+      3.72
+     ]
+    },
+    {
+     "gene": "RPL31",
+     "fold": 3.671,
+     "course": [
+      1.23,
+      1.83,
+      3.67
+     ]
+    },
+    {
+     "gene": "PHACTR2",
+     "fold": 3.013,
+     "course": [
+      0.83,
+      1.19,
+      3.01
+     ]
+    },
+    {
+     "gene": "RPS29",
+     "fold": 3.537,
+     "course": [
+      1.2,
+      1.22,
+      3.54
+     ]
+    }
+   ],
+   "known_genes": [],
+   "repeat": "The timing has not been repeated: the paper's second experiment only has 0 h and 16 h. Of the 188 genes also measured there, 176 (94%) end up on the same side of their starting level at 16 h.",
+   "themes": [
+    {
+     "set": "MYC targets V2",
+     "shared": 6,
+     "of": 55,
+     "times_expected": 4.6,
+     "P": 0.0018,
+     "FDR": 0.043
+    },
+    {
+     "set": "MYC targets V1",
+     "shared": 12,
+     "of": 192,
+     "times_expected": 2.6,
+     "P": 0.0019,
+     "FDR": 0.043
+    },
+    {
+     "set": "E2F targets",
+     "shared": 10,
+     "of": 153,
+     "times_expected": 2.8,
+     "P": 0.0033,
+     "FDR": 0.043
+    },
+    {
+     "set": "MTORC1 signaling",
+     "shared": 10,
+     "of": 154,
+     "times_expected": 2.7,
+     "P": 0.0035,
+     "FDR": 0.043
+    }
+   ],
+   "themes_all_passed": [
+    {
+     "set": "E2F targets",
+     "shared": 20,
+     "of": 153,
+     "times_expected": 3.1,
+     "P": 4.6e-06,
+     "FDR": 0.00023
+    },
+    {
+     "set": "MYC targets V1",
+     "shared": 19,
+     "of": 192,
+     "times_expected": 2.4,
+     "P": 0.00037,
+     "FDR": 0.0064
+    },
+    {
+     "set": "MYC targets V2",
+     "shared": 9,
+     "of": 55,
+     "times_expected": 3.9,
+     "P": 0.00039,
+     "FDR": 0.0064
+    }
+   ],
+   "human_check": [],
+   "background": "human/background/tan2017_experiment1.txt",
+   "background_size": 7436,
+   "study": "tan2017",
+   "citation": "Tan H, Yang K, Li Y, et al. Immunity 2017",
+   "pmid": "28285833",
+   "doi": "10.1016/j.immuni.2017.02.010",
+   "data": "Data S6 of the paper (protein intensities)",
+   "genes": [
+    "CRABP1",
+    "PROS1",
+    "RPF2",
+    "LAG3",
+    "RPL26",
+    "RPL34",
+    "RPL28",
+    "ORC6",
+    "FYTTD1",
+    "RPL31",
+    "PHACTR2",
+    "RPS29",
+    "DDX54",
+    "DDX18",
+    "SRFBP1",
+    "LAD1",
+    "ABT1",
+    "UHRF1",
+    "TNFRSF4",
+    "RPL21",
+    "WDR46",
+    "CD200",
+    "GTPBP4",
+    "GTF2E2",
+    "FPGS",
+    "UTP14C",
+    "SLX9",
+    "RPL22",
+    "RPL23",
+    "BRIX1",
+    "RPS3A",
+    "DNAJC15",
+    "RPL38",
+    "PLOD3",
+    "RRP7A",
+    "H1-0",
+    "DDX21",
+    "CDK6",
+    "DDX24",
+    "OTUD5",
+    "ZCCHC9",
+    "REXO4",
+    "HIRIP3",
+    "ZNHIT3",
+    "CCDC50",
+    "NINL",
+    "RPS24",
+    "EBNA1BP2",
+    "RPS26",
+    "NOL10",
+    "RPL39",
+    "RPS14",
+    "IL12RB1",
+    "UPF3B",
+    "DHCR24",
+    "CHEK1",
+    "ECD",
+    "DDX56",
+    "MAK16",
+    "NOL9",
+    "RPS2",
+    "DUSP11",
+    "JUND",
+    "MKLN1",
+    "PCNA",
+    "EEF1G",
+    "RPL5",
+    "DCAF13",
+    "RNF168",
+    "HSPBP1",
+    "RPS15",
+    "MEA1",
+    "RPS19BP1",
+    "POMP",
+    "ELOVL1",
+    "HEATR3",
+    "RPL30",
+    "HELLS",
+    "FASN",
+    "WEE1",
+    "AK4",
+    "NUDT1",
+    "LARP7",
+    "RPL36",
+    "DNAJC2",
+    "BHLHE40",
+    "UNG",
+    "TMEM199",
+    "EEF1B2",
+    "PMVK",
+    "SRP14",
+    "UBIAD1",
+    "TACC2",
+    "CLPTM1",
+    "MRPL20",
+    "RRM2",
+    "ASNS",
+    "UTP20",
+    "TSR3",
+    "DDX52",
+    "SWI5",
+    "ANKRD52",
+    "RPL22L1",
+    "SSB",
+    "DUT",
+    "PSAT1",
+    "NMD3",
+    "VCPKMT",
+    "SHMT2",
+    "TMA16",
+    "KNOP1",
+    "SERF1A",
+    "RNF8",
+    "ISG20L2",
+    "HAT1",
+    "VHL",
+    "TMEM164",
+    "TMEM97",
+    "CDC123",
+    "EIF4ENIF1",
+    "RAD51D",
+    "NOL7",
+    "UTP18",
+    "MAPRE2",
+    "SRM",
+    "RPL3L",
+    "POLE",
+    "DHPS",
+    "BMS1",
+    "MRPL34",
+    "METTL5",
+    "MALSU1",
+    "NCLN",
+    "RBM19",
+    "TOP1",
+    "IFT20",
+    "LSG1",
+    "SLC16A10",
+    "RASGRF1",
+    "SFR1",
+    "RBM28",
+    "ZNG1A",
+    "CCDC97",
+    "MRPS33",
+    "RPS17",
+    "GZMB",
+    "FDFT1",
+    "JADE3",
+    "KTN1",
+    "DOHH",
+    "MPHOSPH10",
+    "CEBPZ",
+    "IPO5",
+    "NOP14",
+    "NAP1L1",
+    "LIAS",
+    "ID3",
+    "ALK",
+    "EAPP",
+    "GRSF1",
+    "ENTPD6",
+    "SMYD2",
+    "PLA2G6",
+    "DHX33",
+    "MRPS12",
+    "RBM34",
+    "RPS27",
+    "ACACA",
+    "UMPS",
+    "RRP36",
+    "TAF1D",
+    "IARS1",
+    "NOC2L",
+    "RNF10",
+    "PSMG3",
+    "POLR2F"
+   ]
+  },
+  {
+   "id": "EP-M-0013",
+   "name": "TAN2017_TCELL_TIME_GRADUAL_UP",
+   "version": 1,
+   "status": "draft",
+   "species": "mouse",
+   "measured_in": "mouse",
+   "topic": "T cell activation",
+   "kind": "Change over time",
+   "question": "Which proteins rise slowly and steadily during T cell activation?",
+   "cells": "Naive T cells from mice, activated in culture with anti-CD3 and anti-CD28 antibodies",
+   "compared": "each time point with the one before it",
+   "comparison": "time pattern",
+   "molecule": "protein",
+   "method": "TMT mass spectrometry, 2 biological replicates per group",
+   "direction": "Rises slowly: no single step reaches 1.5-fold, but the total change by 16 h does",
+   "size": 200,
+   "passed": 659,
+   "rule": "Each step is UP or DN at 1.5-fold or more with FDR below 5%, NC below 1.5-fold. Genes with an unclear step are left out; the 200 largest changes are kept",
+   "time_pattern": {
+    "times": [
+     "0hr",
+     "2hr",
+     "8hr",
+     "16hr"
+    ],
+    "code": "gradual rise",
+    "words": "Rises slowly: no single step reaches 1.5-fold, but the total change by 16 h does",
+    "typical_course": [
+     1.01,
+     1.36,
+     1.86
+    ]
+   },
+   "means": "Slow build-up of the cell's machinery. MYC targets are the clearest theme, and protein folding (unfolded protein response) also shows in the full list.",
+   "other_causes": "General cell growth, which raises many proteins a little.",
+   "cannot_tell": "Which event started the rise. Changes this small are easily missed or created by differences between samples.",
+   "confirm": "Check the same genes in a second time course with more replicates.",
+   "top_genes": [
+    {
+     "gene": "Lrp10",
+     "fold": 2.772,
+     "course": [
+      1.28,
+      1.87,
+      2.77
+     ]
+    },
+    {
+     "gene": "Rrp1",
+     "fold": 2.598,
+     "course": [
+      1.24,
+      1.81,
+      2.6
+     ]
+    },
+    {
+     "gene": "Ccdc85c",
+     "fold": 2.544,
+     "course": [
+      1.14,
+      1.71,
+      2.54
+     ]
+    },
+    {
+     "gene": "Fsip2",
+     "fold": 2.381,
+     "course": [
+      1.21,
+      1.71,
+      2.38
+     ]
+    },
+    {
+     "gene": "Irf1",
+     "fold": 2.349,
+     "course": [
+      1.45,
+      2.07,
+      2.35
+     ]
+    },
+    {
+     "gene": "Lta",
+     "fold": 2.31,
+     "course": [
+      1.27,
+      1.67,
+      2.31
+     ]
+    },
+    {
+     "gene": "Use1",
+     "fold": 2.296,
+     "course": [
+      1.15,
+      1.65,
+      2.3
+     ]
+    },
+    {
+     "gene": "Tnip2",
+     "fold": 2.255,
+     "course": [
+      1.16,
+      1.6,
+      2.25
+     ]
+    },
+    {
+     "gene": "Tgs1",
+     "fold": 2.224,
+     "course": [
+      1.07,
+      1.57,
+      2.22
+     ]
+    },
+    {
+     "gene": "Foxp4",
+     "fold": 2.223,
+     "course": [
+      1.02,
+      1.51,
+      2.22
+     ]
+    },
+    {
+     "gene": "Ctnna1",
+     "fold": 2.091,
+     "course": [
+      0.95,
+      1.42,
+      2.09
+     ]
+    },
+    {
+     "gene": "Cdv3",
+     "fold": 1.936,
+     "course": [
+      0.88,
+      1.32,
+      1.94
+     ]
+    }
+   ],
+   "known_genes": [
+    {
+     "gene": "Orai1",
+     "fold": 2.163,
+     "course": [
+      1.17,
+      1.69,
+      2.16
+     ]
+    }
+   ],
+   "repeat": "The timing has not been repeated: the paper's second experiment only has 0 h and 16 h. Of the 184 genes also measured there, 177 (96%) end up on the same side of their starting level at 16 h.",
+   "themes": [
+    {
+     "set": "MYC targets V2",
+     "shared": 8,
+     "of": 56,
+     "times_expected": 5.9,
+     "P": 5.5e-05,
+     "FDR": 0.0027
+    }
+   ],
+   "themes_all_passed": [
+    {
+     "set": "MYC targets V2",
+     "shared": 18,
+     "of": 56,
+     "times_expected": 4.0,
+     "P": 1.7e-07,
+     "FDR": 8.4e-06
+    },
+    {
+     "set": "MYC targets V1",
+     "shared": 35,
+     "of": 184,
+     "times_expected": 2.4,
+     "P": 1e-06,
+     "FDR": 2.5e-05
+    },
+    {
+     "set": "Unfolded protein response",
+     "shared": 17,
+     "of": 86,
+     "times_expected": 2.5,
+     "P": 0.00039,
+     "FDR": 0.0064
+    },
+    {
+     "set": "MTORC1 signaling",
+     "shared": 25,
+     "of": 155,
+     "times_expected": 2.0,
+     "P": 0.00054,
+     "FDR": 0.0067
+    }
+   ],
+   "human_check": [],
+   "background": "mouse/background/tan2017_experiment1.txt",
+   "background_size": 8239,
+   "study": "tan2017",
+   "citation": "Tan H, Yang K, Li Y, et al. Immunity 2017",
+   "pmid": "28285833",
+   "doi": "10.1016/j.immuni.2017.02.010",
+   "data": "Data S6 of the paper (protein intensities)",
+   "genes": [
+    "Lrp10",
+    "Rrp1",
+    "Ccdc85c",
+    "Fsip2",
+    "Irf1",
+    "Lta",
+    "Use1",
+    "Tnip2",
+    "Tgs1",
+    "Foxp4",
+    "Ctnna1",
+    "Cdv3",
+    "Aurkaip1",
+    "Eef1a1",
+    "Ttc39b",
+    "Lsm14b",
+    "Orai1",
+    "Nomo1",
+    "Calm3",
+    "Rtfdc1",
+    "Pno1",
+    "Naa50",
+    "Aacs",
+    "Itga5",
+    "Cirh1a",
+    "Znf330",
+    "Usp42",
+    "Whsc1",
+    "Rbpj",
+    "Nadk",
+    "Snrpd1",
+    "Flvcr1",
+    "Nom1",
+    "Zcchc2",
+    "Ipo4",
+    "Ranbp6",
+    "Mthfd2",
+    "Hsp90ab1",
+    "Atxn10",
+    "Ncl",
+    "Ubl5",
+    "Serf2",
+    "Psme3",
+    "Polr3h",
+    "Atp5mc1",
+    "Tbl3",
+    "Ntmt1",
+    "Pa2g4",
+    "Cox19",
+    "Zkscan1",
+    "Gfi1b",
+    "Mrps15",
+    "Pwp1",
+    "G3bp1",
+    "Mrps6",
+    "Ubxn2a",
+    "Rwdd4",
+    "Alyref2",
+    "Eif3d",
+    "Eif4g1",
+    "Rnf145",
+    "Nsun5",
+    "Pdia6",
+    "Stard4",
+    "Mllt10",
+    "Utp6",
+    "Pwp2",
+    "Fbl",
+    "Nip7",
+    "Tax1bp1",
+    "Gm16381",
+    "Fem1al",
+    "Zc3h8",
+    "Mcl1",
+    "Ddx3y",
+    "Eef1a2",
+    "Gemin5",
+    "Hgh1",
+    "Usp10",
+    "Larp4b",
+    "Naa25",
+    "Mat2a",
+    "Pdcd2",
+    "Rwdd4a",
+    "Etf1",
+    "Apob",
+    "Dnttip2",
+    "D1Pas1",
+    "Trpc4ap",
+    "Pitpnb",
+    "Slc31a1",
+    "Impact",
+    "Gemin4",
+    "Lonp2",
+    "Mrpl30",
+    "Slc25a37",
+    "Tfb2m",
+    "Cdca4",
+    "Mdn1",
+    "Atxn2",
+    "Nfil3",
+    "Nfx1",
+    "Yars2",
+    "Fbxl6",
+    "Sash1",
+    "Nudcd3",
+    "Slmo2",
+    "Utp15",
+    "Polr1a",
+    "Gpn1",
+    "Tmem57",
+    "Pip5k1a",
+    "Nsun2",
+    "9130401M01Rik",
+    "Ankrd13c",
+    "Josd1",
+    "G3bp2",
+    "Naca",
+    "Pou2f3",
+    "Enpep",
+    "Blzf1",
+    "Grwd1",
+    "Kars",
+    "Snd1",
+    "Csnk1d",
+    "Vps37a",
+    "Adam10",
+    "Adss",
+    "Ehd1",
+    "Mcph1",
+    "Btla",
+    "Polr3d",
+    "Fzr1",
+    "Rrp9",
+    "Fam210a",
+    "Srgn",
+    "Simc1",
+    "D030056L22Rik",
+    "Tmem131",
+    "Srebf2",
+    "Ube2a",
+    "MNCb-2990",
+    "Baz1b",
+    "Lrrc41",
+    "Hspa2",
+    "Srpk3",
+    "Nvl",
+    "Rpl10a",
+    "Dcun1d4",
+    "Mrpl43",
+    "Gzmc",
+    "Prmt7",
+    "Denr",
+    "Mterf3",
+    "Rab8b",
+    "Hax1",
+    "Dhodh",
+    "Gsta1",
+    "Hspa8",
+    "Dync1li2",
+    "Agpat5",
+    "Lats2",
+    "Pop1",
+    "Strap",
+    "Dus4l",
+    "Nol11",
+    "Pin1",
+    "Mapkapk5",
+    "Timm10b",
+    "Clk2",
+    "Polr1c",
+    "Eef2",
+    "Afap1",
+    "Mrpl41",
+    "Hspa5",
+    "Sil1",
+    "Nefh",
+    "Csnk1e",
+    "Ppat",
+    "Eif5a2",
+    "Edrf1",
+    "Mrrf",
+    "Ubxn4",
+    "Bzw1",
+    "Polr1d",
+    "Itgb1",
+    "Noa1",
+    "Bysl",
+    "Tmem259",
+    "Cdc27",
+    "Sept10",
+    "Ttc17",
+    "Kctd5",
+    "Dnajb3",
+    "Eprs",
+    "Wdr43",
+    "Kbtbd8",
+    "Sh3rf1",
+    "Tet2",
+    "Tcf25"
+   ]
+  },
+  {
+   "id": "EP-H-0013",
+   "name": "TAN2017_TCELL_TIME_GRADUAL_UP_FROM_MOUSE",
+   "version": 1,
+   "status": "draft",
+   "species": "human",
+   "measured_in": "mouse",
+   "converted_from": "EP-M-0013",
+   "topic": "T cell activation",
+   "kind": "Change over time",
+   "question": "Which proteins rise slowly and steadily during T cell activation?",
+   "cells": "Naive T cells from mice, activated in culture with anti-CD3 and anti-CD28 antibodies",
+   "compared": "each time point with the one before it",
+   "comparison": "time pattern",
+   "molecule": "protein",
+   "method": "TMT mass spectrometry, 2 biological replicates per group",
+   "direction": "Rises slowly: no single step reaches 1.5-fold, but the total change by 16 h does",
+   "size": 185,
+   "passed": 659,
+   "mouse_size": 200,
+   "rule": "Each step is UP or DN at 1.5-fold or more with FDR below 5%, NC below 1.5-fold. Genes with an unclear step are left out; the 200 largest changes are kept",
+   "time_pattern": {
+    "times": [
+     "0hr",
+     "2hr",
+     "8hr",
+     "16hr"
+    ],
+    "code": "gradual rise",
+    "words": "Rises slowly: no single step reaches 1.5-fold, but the total change by 16 h does",
+    "typical_course": [
+     1.01,
+     1.36,
+     1.86
+    ]
+   },
+   "means": "Slow build-up of the cell's machinery. MYC targets are the clearest theme, and protein folding (unfolded protein response) also shows in the full list.",
+   "other_causes": "General cell growth, which raises many proteins a little.",
+   "cannot_tell": "Which event started the rise. Changes this small are easily missed or created by differences between samples.",
+   "confirm": "Check the same genes in a second time course with more replicates.",
+   "top_genes": [
+    {
+     "gene": "LRP10",
+     "fold": 2.772,
+     "course": [
+      1.28,
+      1.87,
+      2.77
+     ]
+    },
+    {
+     "gene": "RRP1",
+     "fold": 2.598,
+     "course": [
+      1.24,
+      1.81,
+      2.6
+     ]
+    },
+    {
+     "gene": "CCDC85C",
+     "fold": 2.544,
+     "course": [
+      1.14,
+      1.71,
+      2.54
+     ]
+    },
+    {
+     "gene": "FSIP2",
+     "fold": 2.381,
+     "course": [
+      1.21,
+      1.71,
+      2.38
+     ]
+    },
+    {
+     "gene": "IRF1",
+     "fold": 2.349,
+     "course": [
+      1.45,
+      2.07,
+      2.35
+     ]
+    },
+    {
+     "gene": "LTA",
+     "fold": 2.31,
+     "course": [
+      1.27,
+      1.67,
+      2.31
+     ]
+    },
+    {
+     "gene": "USE1",
+     "fold": 2.296,
+     "course": [
+      1.15,
+      1.65,
+      2.3
+     ]
+    },
+    {
+     "gene": "TNIP2",
+     "fold": 2.255,
+     "course": [
+      1.16,
+      1.6,
+      2.25
+     ]
+    },
+    {
+     "gene": "TGS1",
+     "fold": 2.224,
+     "course": [
+      1.07,
+      1.57,
+      2.22
+     ]
+    },
+    {
+     "gene": "FOXP4",
+     "fold": 2.223,
+     "course": [
+      1.02,
+      1.51,
+      2.22
+     ]
+    },
+    {
+     "gene": "CTNNA1",
+     "fold": 2.091,
+     "course": [
+      0.95,
+      1.42,
+      2.09
+     ]
+    },
+    {
+     "gene": "CDV3",
+     "fold": 1.936,
+     "course": [
+      0.88,
+      1.32,
+      1.94
+     ]
+    }
+   ],
+   "known_genes": [
+    {
+     "gene": "ORAI1",
+     "fold": 2.163,
+     "course": [
+      1.17,
+      1.69,
+      2.16
+     ]
+    }
+   ],
+   "repeat": "The timing has not been repeated: the paper's second experiment only has 0 h and 16 h. Of the 184 genes also measured there, 177 (96%) end up on the same side of their starting level at 16 h.",
+   "themes": [
+    {
+     "set": "MYC targets V2",
+     "shared": 8,
+     "of": 55,
+     "times_expected": 5.8,
+     "P": 5.6e-05,
+     "FDR": 0.0028
+    }
+   ],
+   "themes_all_passed": [
+    {
+     "set": "MYC targets V2",
+     "shared": 18,
+     "of": 55,
+     "times_expected": 4.0,
+     "P": 1.6e-07,
+     "FDR": 8e-06
+    },
+    {
+     "set": "MYC targets V1",
+     "shared": 37,
+     "of": 192,
+     "times_expected": 2.4,
+     "P": 5.4e-07,
+     "FDR": 1.3e-05
+    },
+    {
+     "set": "MTORC1 signaling",
+     "shared": 25,
+     "of": 154,
+     "times_expected": 2.0,
+     "P": 0.00063,
+     "FDR": 0.01
+    },
+    {
+     "set": "Unfolded protein response",
+     "shared": 17,
+     "of": 90,
+     "times_expected": 2.3,
+     "P": 0.00082,
+     "FDR": 0.01
+    }
+   ],
+   "human_check": [],
+   "background": "human/background/tan2017_experiment1.txt",
+   "background_size": 7436,
+   "study": "tan2017",
+   "citation": "Tan H, Yang K, Li Y, et al. Immunity 2017",
+   "pmid": "28285833",
+   "doi": "10.1016/j.immuni.2017.02.010",
+   "data": "Data S6 of the paper (protein intensities)",
+   "genes": [
+    "LRP10",
+    "RRP1",
+    "CCDC85C",
+    "FSIP2",
+    "IRF1",
+    "LTA",
+    "USE1",
+    "TNIP2",
+    "TGS1",
+    "FOXP4",
+    "CTNNA1",
+    "CDV3",
+    "AURKAIP1",
+    "EEF1A1",
+    "TTC39B",
+    "LSM14B",
+    "ORAI1",
+    "CALM3",
+    "PNO1",
+    "NAA50",
+    "AACS",
+    "ITGA5",
+    "USP42",
+    "RBPJ",
+    "NADK",
+    "SNRPD1",
+    "FLVCR1",
+    "NOM1",
+    "ZCCHC2",
+    "IPO4",
+    "RANBP6",
+    "MTHFD2",
+    "HSP90AB1",
+    "ATXN10",
+    "NCL",
+    "UBL5",
+    "SERF2",
+    "PSME3",
+    "POLR3H",
+    "TBL3",
+    "NTMT1",
+    "PA2G4",
+    "COX19",
+    "ZKSCAN1",
+    "GFI1B",
+    "MRPS15",
+    "PWP1",
+    "G3BP1",
+    "MRPS6",
+    "UBXN2A",
+    "ALYREF",
+    "EIF3D",
+    "EIF4G1",
+    "RNF145",
+    "NSUN5",
+    "PDIA6",
+    "STARD4",
+    "MLLT10",
+    "UTP6",
+    "PWP2",
+    "FBL",
+    "NIP7",
+    "TAX1BP1",
+    "FEM1A",
+    "ZC3H8",
+    "MCL1",
+    "DDX3Y",
+    "EEF1A2",
+    "GEMIN5",
+    "HGH1",
+    "USP10",
+    "LARP4B",
+    "NAA25",
+    "MAT2A",
+    "PDCD2",
+    "RWDD4",
+    "ETF1",
+    "APOB",
+    "DNTTIP2",
+    "TRPC4AP",
+    "PITPNB",
+    "SLC31A1",
+    "IMPACT",
+    "GEMIN4",
+    "LONP2",
+    "MRPL30",
+    "SLC25A37",
+    "TFB2M",
+    "CDCA4",
+    "MDN1",
+    "ATXN2",
+    "NFIL3",
+    "NFX1",
+    "YARS2",
+    "FBXL6",
+    "SASH1",
+    "NUDCD3",
+    "UTP15",
+    "POLR1A",
+    "GPN1",
+    "PIP5K1A",
+    "NSUN2",
+    "C8orf76",
+    "ANKRD13C",
+    "JOSD1",
+    "G3BP2",
+    "NACA",
+    "POU2F3",
+    "ENPEP",
+    "BLZF1",
+    "GRWD1",
+    "KARS1",
+    "SND1",
+    "CSNK1D",
+    "VPS37A",
+    "ADAM10",
+    "ADSS2",
+    "EHD1",
+    "MCPH1",
+    "BTLA",
+    "POLR3D",
+    "FZR1",
+    "RRP9",
+    "FAM210A",
+    "SRGN",
+    "SIMC1",
+    "C9orf40",
+    "TMEM131",
+    "SREBF2",
+    "UBE2A",
+    "BAZ1B",
+    "LRRC41",
+    "HSPA2",
+    "SRPK3",
+    "NVL",
+    "RPL10A",
+    "DCUN1D4",
+    "MRPL43",
+    "PRMT7",
+    "DENR",
+    "MTERF3",
+    "RAB8B",
+    "HAX1",
+    "DHODH",
+    "GSTA5",
+    "HSPA8",
+    "DYNC1LI2",
+    "AGPAT5",
+    "LATS2",
+    "POP1",
+    "STRAP",
+    "DUS4L",
+    "NOL11",
+    "PIN1",
+    "MAPKAPK5",
+    "TIMM10B",
+    "CLK2",
+    "POLR1C",
+    "EEF2",
+    "AFAP1",
+    "MRPL41",
+    "HSPA5",
+    "SIL1",
+    "NEFH",
+    "CSNK1E",
+    "PPAT",
+    "EIF5A2",
+    "EDRF1",
+    "MRRF",
+    "UBXN4",
+    "BZW1",
+    "POLR1D",
+    "ITGB1",
+    "NOA1",
+    "BYSL",
+    "TMEM259",
+    "CDC27",
+    "TTC17",
+    "KCTD5",
+    "EPRS1",
+    "WDR43",
+    "KBTBD8",
+    "SH3RF1",
+    "TET2",
+    "TCF25"
+   ]
+  },
+  {
+   "id": "EP-M-0014",
+   "name": "TAN2017_TCELL_TIME_0hr_2hrNC_8hrDN_16hrNC",
+   "version": 1,
+   "status": "draft",
+   "species": "mouse",
+   "measured_in": "mouse",
+   "topic": "T cell activation",
+   "kind": "Change over time",
+   "question": "Which proteins fall between 2 and 8 hours of T cell activation and stay low?",
+   "cells": "Naive T cells from mice, activated in culture with anti-CD3 and anti-CD28 antibodies",
+   "compared": "each time point with the one before it",
+   "comparison": "time pattern",
+   "molecule": "protein",
+   "method": "TMT mass spectrometry, 2 biological replicates per group",
+   "direction": "Level at 2 h, falls by 8 h, then stays level",
+   "size": 23,
+   "passed": 23,
+   "rule": "Each step is UP or DN at 1.5-fold or more with FDR below 5%, NC below 1.5-fold. Genes with an unclear step are left out; the 200 largest changes are kept",
+   "time_pattern": {
+    "times": [
+     "0hr",
+     "2hr",
+     "8hr",
+     "16hr"
+    ],
+    "code": "0hr_2hrNC_8hrDN_16hrNC",
+    "words": "Level at 2 h, falls by 8 h, then stays level",
+    "typical_course": [
+     1.09,
+     0.67,
+     0.59
+    ]
+   },
+   "means": "Loss of the resting state (S1PR1, CD96, DAPL1). No Hallmark set explains the list.",
+   "other_causes": "A small loss of other cell types during culture: a few antibody genes are in this set.",
+   "cannot_tell": "Whether each protein is made less or broken down faster.",
+   "confirm": "Check that CD25 and CD69 rise in the same samples.",
+   "top_genes": [
+    {
+     "gene": "Dapl1",
+     "fold": 0.225,
+     "course": [
+      0.74,
+      0.32,
+      0.22
+     ]
+    },
+    {
+     "gene": "Car1",
+     "fold": 0.37,
+     "course": [
+      1.3,
+      0.5,
+      0.37
+     ]
+    },
+    {
+     "gene": "Ca1",
+     "fold": 0.368,
+     "course": [
+      1.26,
+      0.49,
+      0.37
+     ]
+    },
+    {
+     "gene": "Rgs2",
+     "fold": 0.465,
+     "course": [
+      0.77,
+      0.33,
+      0.46
+     ]
+    },
+    {
+     "gene": "Clu",
+     "fold": 0.364,
+     "course": [
+      0.98,
+      0.46,
+      0.36
+     ]
+    },
+    {
+     "gene": "S1pr1",
+     "fold": 0.413,
+     "course": [
+      0.76,
+      0.44,
+      0.41
+     ]
+    },
+    {
+     "gene": "Cd96",
+     "fold": 0.435,
+     "course": [
+      0.94,
+      0.54,
+      0.43
+     ]
+    },
+    {
+     "gene": "Igkv12-89",
+     "fold": 0.569,
+     "course": [
+      1.24,
+      0.8,
+      0.57
+     ]
+    },
+    {
+     "gene": "Slc28a1",
+     "fold": 0.575,
+     "course": [
+      1.21,
+      0.75,
+      0.57
+     ]
+    },
+    {
+     "gene": "Mtnd1",
+     "fold": 0.67,
+     "course": [
+      1.38,
+      0.9,
+      0.67
+     ]
+    },
+    {
+     "gene": "Tmem71",
+     "fold": 0.492,
+     "course": [
+      1.01,
+      0.67,
+      0.49
+     ]
+    },
+    {
+     "gene": "Ighv7-3",
+     "fold": 0.588,
+     "course": [
+      1.21,
+      0.73,
+      0.59
+     ]
+    }
+   ],
+   "known_genes": [
+    {
+     "gene": "S1pr1",
+     "fold": 0.413,
+     "course": [
+      0.76,
+      0.44,
+      0.41
+     ]
+    }
+   ],
+   "repeat": "The timing has not been repeated: the paper's second experiment only has 0 h and 16 h. Of the 20 genes also measured there, 17 (85%) end up on the same side of their starting level at 16 h.",
+   "themes": [],
+   "themes_all_passed": [],
+   "human_check": [],
+   "background": "mouse/background/tan2017_experiment1.txt",
+   "background_size": 8239,
+   "study": "tan2017",
+   "citation": "Tan H, Yang K, Li Y, et al. Immunity 2017",
+   "pmid": "28285833",
+   "doi": "10.1016/j.immuni.2017.02.010",
+   "data": "Data S6 of the paper (protein intensities)",
+   "genes": [
+    "Dapl1",
+    "Car1",
+    "Ca1",
+    "Rgs2",
+    "Clu",
+    "S1pr1",
+    "Cd96",
+    "Igkv12-89",
+    "Slc28a1",
+    "Mtnd1",
+    "Tmem71",
+    "Ighv7-3",
+    "Epx",
+    "Ets1",
+    "Grcc10",
+    "Crebrf",
+    "Itgb7",
+    "Jak3",
+    "Ift80",
+    "Cdkn2d",
+    "Hmgb3",
+    "Sccpdh",
+    "Prf1"
+   ]
+  },
+  {
+   "id": "EP-H-0014",
+   "name": "TAN2017_TCELL_TIME_0hr_2hrNC_8hrDN_16hrNC_FROM_MOUSE",
+   "version": 1,
+   "status": "draft",
+   "species": "human",
+   "measured_in": "mouse",
+   "converted_from": "EP-M-0014",
+   "topic": "T cell activation",
+   "kind": "Change over time",
+   "question": "Which proteins fall between 2 and 8 hours of T cell activation and stay low?",
+   "cells": "Naive T cells from mice, activated in culture with anti-CD3 and anti-CD28 antibodies",
+   "compared": "each time point with the one before it",
+   "comparison": "time pattern",
+   "molecule": "protein",
+   "method": "TMT mass spectrometry, 2 biological replicates per group",
+   "direction": "Level at 2 h, falls by 8 h, then stays level",
+   "size": 20,
+   "passed": 23,
+   "mouse_size": 23,
+   "rule": "Each step is UP or DN at 1.5-fold or more with FDR below 5%, NC below 1.5-fold. Genes with an unclear step are left out; the 200 largest changes are kept",
+   "time_pattern": {
+    "times": [
+     "0hr",
+     "2hr",
+     "8hr",
+     "16hr"
+    ],
+    "code": "0hr_2hrNC_8hrDN_16hrNC",
+    "words": "Level at 2 h, falls by 8 h, then stays level",
+    "typical_course": [
+     1.09,
+     0.67,
+     0.59
+    ]
+   },
+   "means": "Loss of the resting state (S1PR1, CD96, DAPL1). No Hallmark set explains the list.",
+   "other_causes": "A small loss of other cell types during culture: a few antibody genes are in this set.",
+   "cannot_tell": "Whether each protein is made less or broken down faster.",
+   "confirm": "Check that CD25 and CD69 rise in the same samples.",
+   "top_genes": [
+    {
+     "gene": "DAPL1",
+     "fold": 0.225,
+     "course": [
+      0.74,
+      0.32,
+      0.22
+     ]
+    },
+    {
+     "gene": "CA1",
+     "fold": 0.37,
+     "course": [
+      1.3,
+      0.5,
+      0.37
+     ]
+    },
+    {
+     "gene": "RGS2",
+     "fold": 0.465,
+     "course": [
+      0.77,
+      0.33,
+      0.46
+     ]
+    },
+    {
+     "gene": "CLU",
+     "fold": 0.364,
+     "course": [
+      0.98,
+      0.46,
+      0.36
+     ]
+    },
+    {
+     "gene": "S1PR1",
+     "fold": 0.413,
+     "course": [
+      0.76,
+      0.44,
+      0.41
+     ]
+    },
+    {
+     "gene": "CD96",
+     "fold": 0.435,
+     "course": [
+      0.94,
+      0.54,
+      0.43
+     ]
+    },
+    {
+     "gene": "SLC28A1",
+     "fold": 0.575,
+     "course": [
+      1.21,
+      0.75,
+      0.57
+     ]
+    },
+    {
+     "gene": "TMEM71",
+     "fold": 0.492,
+     "course": [
+      1.01,
+      0.67,
+      0.49
+     ]
+    },
+    {
+     "gene": "IGHV3-72",
+     "fold": 0.588,
+     "course": [
+      1.21,
+      0.73,
+      0.59
+     ]
+    },
+    {
+     "gene": "EPX",
+     "fold": 0.611,
+     "course": [
+      1.2,
+      0.75,
+      0.61
+     ]
+    },
+    {
+     "gene": "ETS1",
+     "fold": 0.521,
+     "course": [
+      0.84,
+      0.55,
+      0.52
+     ]
+    },
+    {
+     "gene": "C12orf57",
+     "fold": 0.62,
+     "course": [
+      1.09,
+      0.67,
+      0.62
+     ]
+    }
+   ],
+   "known_genes": [
+    {
+     "gene": "S1PR1",
+     "fold": 0.413,
+     "course": [
+      0.76,
+      0.44,
+      0.41
+     ]
+    }
+   ],
+   "repeat": "The timing has not been repeated: the paper's second experiment only has 0 h and 16 h. Of the 20 genes also measured there, 17 (85%) end up on the same side of their starting level at 16 h.",
+   "themes": [],
+   "themes_all_passed": [],
+   "human_check": [],
+   "background": "human/background/tan2017_experiment1.txt",
+   "background_size": 7436,
+   "study": "tan2017",
+   "citation": "Tan H, Yang K, Li Y, et al. Immunity 2017",
+   "pmid": "28285833",
+   "doi": "10.1016/j.immuni.2017.02.010",
+   "data": "Data S6 of the paper (protein intensities)",
+   "genes": [
+    "DAPL1",
+    "CA1",
+    "RGS2",
+    "CLU",
+    "S1PR1",
+    "CD96",
+    "SLC28A1",
+    "TMEM71",
+    "IGHV3-72",
+    "EPX",
+    "ETS1",
+    "C12orf57",
+    "CREBRF",
+    "ITGB7",
+    "JAK3",
+    "IFT80",
+    "CDKN2D",
+    "HMGB3",
+    "SCCPDH",
+    "PRF1"
+   ]
+  },
+  {
+   "id": "EP-M-0016",
+   "name": "TAN2017_TCELL_TIME_GRADUAL_DN",
+   "version": 1,
+   "status": "draft",
+   "species": "mouse",
+   "measured_in": "mouse",
+   "topic": "T cell activation",
+   "kind": "Change over time",
+   "question": "Which proteins fall slowly and steadily during T cell activation?",
+   "cells": "Naive T cells from mice, activated in culture with anti-CD3 and anti-CD28 antibodies",
+   "compared": "each time point with the one before it",
+   "comparison": "time pattern",
+   "molecule": "protein",
+   "method": "TMT mass spectrometry, 2 biological replicates per group",
+   "direction": "Falls slowly: no single step reaches 1.5-fold, but the total change by 16 h does",
+   "size": 133,
+   "passed": 133,
+   "rule": "Each step is UP or DN at 1.5-fold or more with FDR below 5%, NC below 1.5-fold. Genes with an unclear step are left out; the 200 largest changes are kept",
+   "time_pattern": {
+    "times": [
+     "0hr",
+     "2hr",
+     "8hr",
+     "16hr"
+    ],
+    "code": "gradual fall",
+    "words": "Falls slowly: no single step reaches 1.5-fold, but the total change by 16 h does",
+    "typical_course": [
+     0.97,
+     0.81,
+     0.63
+    ]
+   },
+   "means": "Mostly slow loss of proteins from the resting state (such as TXK and MXD4). No Hallmark set explains the list.",
+   "other_causes": "Loss of other cells or leftover serum during culture explains part of it: 12 of the 133 mouse genes are antibody genes, and neutrophil and blood proteins are here too (NGP, LTF, TTR).",
+   "cannot_tell": "Whether each fall happens inside T cells.",
+   "confirm": "Check the genes in single-cell data or in more strictly purified T cells.",
+   "top_genes": [
+    {
+     "gene": "Pcnxl2",
+     "fold": 0.353,
+     "course": [
+      0.68,
+      0.52,
+      0.35
+     ]
+    },
+    {
+     "gene": "Glmp",
+     "fold": 0.383,
+     "course": [
+      0.83,
+      0.56,
+      0.38
+     ]
+    },
+    {
+     "gene": "Masp1",
+     "fold": 0.409,
+     "course": [
+      0.77,
+      0.55,
+      0.41
+     ]
+    },
+    {
+     "gene": "Fam65b",
+     "fold": 0.43,
+     "course": [
+      0.75,
+      0.58,
+      0.43
+     ]
+    },
+    {
+     "gene": "Ngp",
+     "fold": 0.452,
+     "course": [
+      0.76,
+      0.64,
+      0.45
+     ]
+    },
+    {
+     "gene": "Ttr",
+     "fold": 0.468,
+     "course": [
+      0.7,
+      0.52,
+      0.47
+     ]
+    },
+    {
+     "gene": "Ltf",
+     "fold": 0.483,
+     "course": [
+      0.81,
+      0.67,
+      0.48
+     ]
+    },
+    {
+     "gene": "Tcp11l2",
+     "fold": 0.492,
+     "course": [
+      0.8,
+      0.55,
+      0.49
+     ]
+    },
+    {
+     "gene": "Phf11b",
+     "fold": 0.539,
+     "course": [
+      1.07,
+      0.77,
+      0.54
+     ]
+    },
+    {
+     "gene": "Mxd4",
+     "fold": 0.642,
+     "course": [
+      0.78,
+      0.52,
+      0.64
+     ]
+    },
+    {
+     "gene": "Plekhg3",
+     "fold": 0.549,
+     "course": [
+      1.05,
+      0.8,
+      0.55
+     ]
+    },
+    {
+     "gene": "Txk",
+     "fold": 0.523,
+     "course": [
+      0.9,
+      0.75,
+      0.52
+     ]
+    }
+   ],
+   "known_genes": [],
+   "repeat": "The timing has not been repeated: the paper's second experiment only has 0 h and 16 h. Of the 96 genes also measured there, 93 (97%) end up on the same side of their starting level at 16 h.",
+   "themes": [],
+   "themes_all_passed": [],
+   "human_check": [],
+   "background": "mouse/background/tan2017_experiment1.txt",
+   "background_size": 8239,
+   "study": "tan2017",
+   "citation": "Tan H, Yang K, Li Y, et al. Immunity 2017",
+   "pmid": "28285833",
+   "doi": "10.1016/j.immuni.2017.02.010",
+   "data": "Data S6 of the paper (protein intensities)",
+   "genes": [
+    "Pcnxl2",
+    "Glmp",
+    "Masp1",
+    "Fam65b",
+    "Ngp",
+    "Ttr",
+    "Ltf",
+    "Tcp11l2",
+    "Phf11b",
+    "Mxd4",
+    "Plekhg3",
+    "Txk",
+    "Epsti1",
+    "Glul",
+    "Fam78a",
+    "Smad7",
+    "Ighv1-84",
+    "Ctsh",
+    "Ighv1-75",
+    "Jakmip1",
+    "Trav5-1",
+    "Nod1",
+    "Gpr132",
+    "St6gal1",
+    "Cnr2",
+    "Iglc3",
+    "Igkv12-46",
+    "Hbb-bs",
+    "Fcgrt",
+    "Prg2",
+    "Tnfaip8l2",
+    "Ighv8-11",
+    "Igkv1-117",
+    "Acpp",
+    "Pcmtd1",
+    "Hvcn1",
+    "Ncf2",
+    "Iglc2",
+    "Igkv8-30",
+    "Oaz1",
+    "Tmem154",
+    "Hbbt1",
+    "Foxo6",
+    "Hbp1",
+    "Fgd3",
+    "Erg",
+    "Tmem109",
+    "S100a9",
+    "Col9a2",
+    "Gm14446",
+    "Tbxa2r",
+    "Tmem229b",
+    "Trav9-2",
+    "Ighv1-18",
+    "Fcer1g",
+    "Tgfbr2",
+    "Tcra",
+    "Antxr2",
+    "Vps37b",
+    "Dock1",
+    "Fam102a",
+    "Chil3",
+    "Cnbd2",
+    "Ttc38",
+    "Rab37",
+    "Syne2",
+    "Cd247",
+    "Foxo4",
+    "Hus1",
+    "Hsd17b11",
+    "Ighv1-22",
+    "Igkv12-44",
+    "Cd68",
+    "Myadm",
+    "Abca2",
+    "Ctsw",
+    "Il18r1",
+    "Hsd17b13",
+    "Smpdl3a",
+    "Cyth4",
+    "Selenbp1",
+    "Acvrl1",
+    "Evi2a",
+    "Plekhg2",
+    "Ampd1",
+    "Anxa1",
+    "Cbr3",
+    "L1cam",
+    "Slc28a2",
+    "Rcsd1",
+    "Sun2",
+    "Pced1a",
+    "Foxo1",
+    "Ramp1",
+    "Rps6ka5",
+    "Chil4",
+    "Chn2",
+    "Abcg3",
+    "H2-T24",
+    "Nrgn",
+    "Kmt5c",
+    "Rasa3",
+    "Elmo3",
+    "Pagr1b",
+    "Selenbp2",
+    "Lxn",
+    "Dgkb",
+    "Tsc22d3",
+    "Adck3",
+    "Rarb",
+    "Heatr4",
+    "Eif4e3",
+    "Habp4",
+    "Sgk3",
+    "Rbl2",
+    "Tmem55a",
+    "Polr3gl",
+    "Ddx60",
+    "Tdrp",
+    "Ifngr1",
+    "Tbc1d10c",
+    "Arl5c",
+    "Elk4",
+    "Dgka",
+    "Bcl9l",
+    "Ighv1-15",
+    "Gmfg",
+    "Ampd3",
+    "Rbm43",
+    "Rap1gap2",
+    "Sema4d",
+    "Ldlrap1",
+    "Nhej1"
+   ]
+  },
+  {
+   "id": "EP-H-0016",
+   "name": "TAN2017_TCELL_TIME_GRADUAL_DN_FROM_MOUSE",
+   "version": 1,
+   "status": "draft",
+   "species": "human",
+   "measured_in": "mouse",
+   "converted_from": "EP-M-0016",
+   "topic": "T cell activation",
+   "kind": "Change over time",
+   "question": "Which proteins fall slowly and steadily during T cell activation?",
+   "cells": "Naive T cells from mice, activated in culture with anti-CD3 and anti-CD28 antibodies",
+   "compared": "each time point with the one before it",
+   "comparison": "time pattern",
+   "molecule": "protein",
+   "method": "TMT mass spectrometry, 2 biological replicates per group",
+   "direction": "Falls slowly: no single step reaches 1.5-fold, but the total change by 16 h does",
+   "size": 110,
+   "passed": 133,
+   "mouse_size": 133,
+   "rule": "Each step is UP or DN at 1.5-fold or more with FDR below 5%, NC below 1.5-fold. Genes with an unclear step are left out; the 200 largest changes are kept",
+   "time_pattern": {
+    "times": [
+     "0hr",
+     "2hr",
+     "8hr",
+     "16hr"
+    ],
+    "code": "gradual fall",
+    "words": "Falls slowly: no single step reaches 1.5-fold, but the total change by 16 h does",
+    "typical_course": [
+     0.97,
+     0.81,
+     0.63
+    ]
+   },
+   "means": "Mostly slow loss of proteins from the resting state (such as TXK and MXD4). No Hallmark set explains the list.",
+   "other_causes": "Loss of other cells or leftover serum during culture explains part of it: 12 of the 133 mouse genes are antibody genes, and neutrophil and blood proteins are here too (NGP, LTF, TTR).",
+   "cannot_tell": "Whether each fall happens inside T cells.",
+   "confirm": "Check the genes in single-cell data or in more strictly purified T cells.",
+   "top_genes": [
+    {
+     "gene": "GLMP",
+     "fold": 0.383,
+     "course": [
+      0.83,
+      0.56,
+      0.38
+     ]
+    },
+    {
+     "gene": "MASP1",
+     "fold": 0.409,
+     "course": [
+      0.77,
+      0.55,
+      0.41
+     ]
+    },
+    {
+     "gene": "TTR",
+     "fold": 0.468,
+     "course": [
+      0.7,
+      0.52,
+      0.47
+     ]
+    },
+    {
+     "gene": "LTF",
+     "fold": 0.483,
+     "course": [
+      0.81,
+      0.67,
+      0.48
+     ]
+    },
+    {
+     "gene": "TCP11L2",
+     "fold": 0.492,
+     "course": [
+      0.8,
+      0.55,
+      0.49
+     ]
+    },
+    {
+     "gene": "PHF11",
+     "fold": 0.539,
+     "course": [
+      1.07,
+      0.77,
+      0.54
+     ]
+    },
+    {
+     "gene": "MXD4",
+     "fold": 0.642,
+     "course": [
+      0.78,
+      0.52,
+      0.64
+     ]
+    },
+    {
+     "gene": "PLEKHG3",
+     "fold": 0.549,
+     "course": [
+      1.05,
+      0.8,
+      0.55
+     ]
+    },
+    {
+     "gene": "TXK",
+     "fold": 0.523,
+     "course": [
+      0.9,
+      0.75,
+      0.52
+     ]
+    },
+    {
+     "gene": "EPSTI1",
+     "fold": 0.524,
+     "course": [
+      0.97,
+      0.67,
+      0.52
+     ]
+    },
+    {
+     "gene": "GLUL",
+     "fold": 0.529,
+     "course": [
+      0.94,
+      0.74,
+      0.53
+     ]
+    },
+    {
+     "gene": "FAM78A",
+     "fold": 0.533,
+     "course": [
+      0.89,
+      0.7,
+      0.53
+     ]
+    }
+   ],
+   "known_genes": [],
+   "repeat": "The timing has not been repeated: the paper's second experiment only has 0 h and 16 h. Of the 96 genes also measured there, 93 (97%) end up on the same side of their starting level at 16 h.",
+   "themes": [],
+   "themes_all_passed": [],
+   "human_check": [],
+   "background": "human/background/tan2017_experiment1.txt",
+   "background_size": 7436,
+   "study": "tan2017",
+   "citation": "Tan H, Yang K, Li Y, et al. Immunity 2017",
+   "pmid": "28285833",
+   "doi": "10.1016/j.immuni.2017.02.010",
+   "data": "Data S6 of the paper (protein intensities)",
+   "genes": [
+    "GLMP",
+    "MASP1",
+    "TTR",
+    "LTF",
+    "TCP11L2",
+    "PHF11",
+    "MXD4",
+    "PLEKHG3",
+    "TXK",
+    "EPSTI1",
+    "GLUL",
+    "FAM78A",
+    "SMAD7",
+    "IGHV1-69",
+    "CTSH",
+    "JAKMIP1",
+    "NOD1",
+    "GPR132",
+    "ST6GAL1",
+    "CNR2",
+    "HBB",
+    "FCGRT",
+    "PRG2",
+    "TNFAIP8L2",
+    "ACP3",
+    "PCMTD1",
+    "HVCN1",
+    "NCF2",
+    "IGKV4-1",
+    "OAZ1",
+    "TMEM154",
+    "FOXO6",
+    "HBP1",
+    "FGD3",
+    "ERG",
+    "TMEM109",
+    "S100A9",
+    "COL9A2",
+    "TBXA2R",
+    "TMEM229B",
+    "TRAV8-3",
+    "FCER1G",
+    "TGFBR2",
+    "ANTXR2",
+    "VPS37B",
+    "DOCK1",
+    "EEIG1",
+    "CHIA",
+    "CNBD2",
+    "TTC38",
+    "RAB37",
+    "SYNE2",
+    "CD247",
+    "FOXO4",
+    "HUS1",
+    "HSD17B11",
+    "CD68",
+    "MYADM",
+    "ABCA2",
+    "CTSW",
+    "IL18R1",
+    "HSD17B13",
+    "SMPDL3A",
+    "CYTH4",
+    "SELENBP1",
+    "ACVRL1",
+    "EVI2A",
+    "PLEKHG2",
+    "AMPD1",
+    "ANXA1",
+    "CBR3",
+    "L1CAM",
+    "SLC28A2",
+    "RCSD1",
+    "SUN2",
+    "PCED1A",
+    "FOXO1",
+    "RAMP1",
+    "RPS6KA5",
+    "CHN2",
+    "ABCG2",
+    "NRGN",
+    "KMT5C",
+    "RASA3",
+    "ELMO3",
+    "LXN",
+    "DGKB",
+    "TSC22D3",
+    "RARB",
+    "HEATR4",
+    "EIF4E3",
+    "HABP4",
+    "SGK3",
+    "RBL2",
+    "POLR3GL",
+    "DDX60",
+    "TDRP",
+    "IFNGR1",
+    "TBC1D10C",
+    "ARL5C",
+    "ELK4",
+    "DGKA",
+    "BCL9L",
+    "GMFG",
+    "AMPD3",
+    "RBM43",
+    "RAP1GAP2",
+    "SEMA4D",
+    "LDLRAP1",
+    "NHEJ1"
    ]
   }
  ]

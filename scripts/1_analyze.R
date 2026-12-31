@@ -48,7 +48,8 @@ A <- read_study(file.path(study, "input/experiment1_time_course.txt"))
 B <- read_study(file.path(study, "input/experiment2_raptor_knockout.txt"))
 r <- rbind(
   test(A, paste0("h", sub("h_.$", "", colnames(A$m))),
-       c("2h_vs_0h" = "h2-h0", "8h_vs_0h" = "h8-h0", "16h_vs_0h" = "h16-h0"), "experiment 1"),
+       c("2h_vs_0h" = "h2-h0", "8h_vs_0h" = "h8-h0", "16h_vs_0h" = "h16-h0",
+         "8h_vs_2h" = "h8-h2", "16h_vs_8h" = "h16-h8"), "experiment 1"),
   test(B, sub("_.$", "", colnames(B$m)),
        c("WT_16h_vs_0h" = "WT_16h-WT_0h", "RaptorKO_vs_WT_0h" = "KO_0h-WT_0h", "RaptorKO_vs_WT_16h" = "KO_16h-WT_16h"), "experiment 2"))
 dir.create(file.path(study, "results"), showWarnings = FALSE, recursive = TRUE)

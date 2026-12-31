@@ -149,6 +149,139 @@
       "other_causes": "A small number of B cells, mast cells or basophils in the knockout samples would explain it.",
       "cannot_tell": "Whether any of these proteins rise inside T cells.",
       "confirm": "Repeat with more strictly purified T cells, or check the genes in single-cell data."
+    },
+    {
+      "number": 8,
+      "name": "TAN2017_TCELL_TIME_RISE_THEN_FALL",
+      "shape": "rise then fall",
+      "words": "Rises early, then falls again by 16 h (any pattern with UP followed by DN)",
+      "kind": "Change over time",
+      "question": "Which proteins rise and then fall within 16 hours of T cell activation?",
+      "means": "A short-lived early response. It is led by transcription factors that switch on fast and are then switched down (ATF3, NR4A1, FOSL2, ETS2), together with CD40LG. Most are still above their starting level at 16 h.",
+      "other_causes": "Handling, warming or stress can cause a brief rise in many of the same genes.",
+      "cannot_tell": "When exactly each protein peaks: the study has nothing between 2 and 8 h, or between 8 and 16 h. The set is small, so a few genes can decide a result.",
+      "confirm": "Measure more early time points, and compare with unstimulated cells handled in the same way."
+    },
+    {
+      "number": 9,
+      "name": "TAN2017_TCELL_TIME_0hr_2hrUP_8hrNC_16hrNC",
+      "pattern": [
+        "UP",
+        "NC",
+        "NC"
+      ],
+      "words": "Rises by 2 h, then stays level",
+      "kind": "Change over time",
+      "question": "Which proteins rise within 2 hours of T cell activation and stay up?",
+      "means": "An early response that lasts. TNF/NF-kB signaling is the clearest theme (FOS, JUNB, DUSP2, NFKBID, TNF).",
+      "other_causes": "Any fast stimulus or stress can switch on many of these genes.",
+      "cannot_tell": "Whether the protein is still being made at 16 h or is only slow to break down.",
+      "confirm": "Measure RNA at the same time points. RNA that has already fallen would point to a stable protein."
+    },
+    {
+      "number": 10,
+      "name": "TAN2017_TCELL_TIME_0hr_2hrNC_8hrUP_16hrNC",
+      "pattern": [
+        "NC",
+        "UP",
+        "NC"
+      ],
+      "words": "Level at 2 h, rises by 8 h, then stays level",
+      "kind": "Change over time",
+      "question": "Which proteins rise between 2 and 8 hours of T cell activation and then level off?",
+      "means": "The second wave of activation. TNF/NF-kB and inflammatory response genes lead, with the cell cycle starters CCND1 and CCND2, and PD-L1 (CD274).",
+      "other_causes": "Cytokines released by the first activated cells, such as interferon gamma, can raise some of these genes in neighboring cells.",
+      "cannot_tell": "Whether the T cell receptor or a released cytokine caused the rise.",
+      "confirm": "Block cytokine signaling, or look at single cells, to separate the two."
+    },
+    {
+      "number": 11,
+      "name": "TAN2017_TCELL_TIME_0hr_2hrNC_8hrUP_16hrUP",
+      "pattern": [
+        "NC",
+        "UP",
+        "UP"
+      ],
+      "words": "Level at 2 h, rises by 8 h and keeps rising to 16 h",
+      "kind": "Change over time",
+      "question": "Which proteins keep rising from 2 to 16 hours of T cell activation?",
+      "means": "The growth program. MYC targets and IL-2/STAT5 signaling lead, as cells build up the machinery to grow. PD-1 follows this course as well.",
+      "other_causes": "Other fast-growing cells, including tumor cells, share the MYC part of this set.",
+      "cannot_tell": "Where the rise ends: the study stops at 16 h. PD-1 is here because of activation; that is not evidence of exhaustion.",
+      "confirm": "Look at later time points, and check for cell division with E2F targets."
+    },
+    {
+      "number": 12,
+      "name": "TAN2017_TCELL_TIME_0hr_2hrNC_8hrNC_16hrUP",
+      "pattern": [
+        "NC",
+        "NC",
+        "UP"
+      ],
+      "words": "Level until 8 h, then rises by 16 h",
+      "kind": "Change over time",
+      "question": "Which proteins only rise after 8 hours of T cell activation?",
+      "means": "Late changes as cells prepare to divide. In the full list, E2F targets are the clearest theme (DNA copying), and several histones and ribosomal proteins rise.",
+      "other_causes": "Any cell that starts to divide shows much of this set, so a match does not point to T cells or to activation by itself.",
+      "cannot_tell": "Whether the cells have divided yet.",
+      "confirm": "Measure DNA copying or cell division directly."
+    },
+    {
+      "number": 13,
+      "name": "TAN2017_TCELL_TIME_GRADUAL_UP",
+      "shape": "gradual rise",
+      "words": "Rises slowly: no single step reaches 1.5-fold, but the total change by 16 h does",
+      "kind": "Change over time",
+      "question": "Which proteins rise slowly and steadily during T cell activation?",
+      "means": "Slow build-up of the cell's machinery. MYC targets are the clearest theme, and protein folding (unfolded protein response) also shows in the full list.",
+      "other_causes": "General cell growth, which raises many proteins a little.",
+      "cannot_tell": "Which event started the rise. Changes this small are easily missed or created by differences between samples.",
+      "confirm": "Check the same genes in a second time course with more replicates."
+    },
+    {
+      "number": 14,
+      "name": "TAN2017_TCELL_TIME_0hr_2hrNC_8hrDN_16hrNC",
+      "pattern": [
+        "NC",
+        "DN",
+        "NC"
+      ],
+      "words": "Level at 2 h, falls by 8 h, then stays level",
+      "kind": "Change over time",
+      "question": "Which proteins fall between 2 and 8 hours of T cell activation and stay low?",
+      "means": "Loss of the resting state (S1PR1, CD96, DAPL1). No Hallmark set explains the list.",
+      "other_causes": "A small loss of other cell types during culture: a few antibody genes are in this set.",
+      "cannot_tell": "Whether each protein is made less or broken down faster.",
+      "confirm": "Check that CD25 and CD69 rise in the same samples."
+    },
+    {
+      "number": 15,
+      "name": "TAN2017_TCELL_TIME_0hr_2hrNC_8hrNC_16hrDN",
+      "pattern": [
+        "NC",
+        "NC",
+        "DN"
+      ],
+      "words": "Level until 8 h, then falls by 16 h",
+      "kind": "Change over time",
+      "question": "Which proteins only fall after 8 hours of T cell activation?",
+      "means": "Do not use as a T cell activation signature.",
+      "other_causes": "Other cell types dying during culture may explain part of it: antibody genes are in this small set.",
+      "cannot_tell": "Whether the fall happens inside T cells.",
+      "confirm": "Check the genes in single-cell data or in more strictly purified T cells.",
+      "held_back": "Too small and too mixed to interpret. Only 17 genes follow this course, 3 of them are antibody genes from B cells, and no Hallmark set explains the list."
+    },
+    {
+      "number": 16,
+      "name": "TAN2017_TCELL_TIME_GRADUAL_DN",
+      "shape": "gradual fall",
+      "words": "Falls slowly: no single step reaches 1.5-fold, but the total change by 16 h does",
+      "kind": "Change over time",
+      "question": "Which proteins fall slowly and steadily during T cell activation?",
+      "means": "Mostly slow loss of proteins from the resting state (such as TXK and MXD4). No Hallmark set explains the list.",
+      "other_causes": "Loss of other cells or leftover serum during culture explains part of it: 12 of the 133 mouse genes are antibody genes, and neutrophil and blood proteins are here too (NGP, LTF, TTR).",
+      "cannot_tell": "Whether each fall happens inside T cells.",
+      "confirm": "Check the genes in single-cell data or in more strictly purified T cells."
     }
   ],
   "groups": {
@@ -167,6 +300,24 @@
     "RaptorKO_vs_WT_16h": [
       "Raptor knockout cells activated for 16 h",
       "normal cells activated for 16 h"
+    ]
+  },
+  "time_course": {
+    "times": [
+      "0hr",
+      "2hr",
+      "8hr",
+      "16hr"
+    ],
+    "steps": [
+      "2h_vs_0h",
+      "8h_vs_2h",
+      "16h_vs_8h"
+    ],
+    "from_start": [
+      "2h_vs_0h",
+      "8h_vs_0h",
+      "16h_vs_0h"
     ]
   }
 }

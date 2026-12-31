@@ -1,5 +1,11 @@
 # Changes
 
+## 0.2 (draft)
+
+- Added sets that follow the course of each gene over time, with names such as `TIME_0hr_2hrNC_8hrUP_16hrUP`: 8 mouse sets and 8 human sets. One mouse set held back.
+- Added `studies/tan2017/results/time_patterns.csv` with the course of every gene.
+- The 12 sets of version 0.1 have not changed.
+
 ## 0.1 (draft)
 
 - First study: Tan 2017, T cell activation proteome (PMID 28285833).

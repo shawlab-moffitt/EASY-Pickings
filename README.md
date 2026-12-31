@@ -4,19 +4,44 @@
 
 Gene sets with their meaning attached, for people and for AI agents. Every set comes from reanalyzed public data and has a card that says what it shows, what else could cause it, what it can't tell you and how strong the evidence is.
 
-**Version 0.1, draft.** One study, 6 mouse sets and 6 human sets. The interpretations have not been reviewed yet.
+**Version 0.2, draft.** One study, 14 mouse sets and 14 human sets. The interpretations have not been reviewed yet.
 
 ## Mouse and human
 
 | | Mouse | Human |
 |---|---|---|
-| Gene set file | `mouse/EASY-Pickings.mouse.v0.1.gmt` | `human/EASY-Pickings.human.v0.1.gmt` |
+| Gene set file | `mouse/EASY-Pickings.mouse.v0.2.gmt` | `human/EASY-Pickings.human.v0.2.gmt` |
 | Cards | `mouse/cards/` | `human/cards/` |
 | Measured genes (background) | `mouse/background/` | `human/background/` |
 
 Paired sets share a number: `EP-M-0004` and `EP-H-0004` are the same finding.
 
 A human set whose name ends in `_FROM_MOUSE` was **measured in mouse** and converted to human gene names. Sets measured in human cells will not have that ending. Each mouse gene is matched to the human gene that most databases agree on; genes with a tie or fewer than 3 agreeing databases are left out (`reference/mouse_to_human.csv`).
+
+## Sets that change over time
+
+A time course gets two kinds of set. The first compares each time point with the start (`ACTIVATION_8H_UP`). The second, with `TIME` in the name, follows the **course** of each gene:
+
+`TAN2017_TCELL_TIME_0hr_2hrNC_8hrUP_16hrUP`
+
+Read it from left to right. Each label compares a time point with the one before it; `0hr` is the start and has no label.
+
+| Label | Meaning |
+|---|---|
+| `UP` | Up at least 1.5-fold since the time point before, FDR below 5% |
+| `DN` | Down at least 1.5-fold, FDR below 5% |
+| `NC` | Changed less than 1.5-fold |
+| `UN` | Unclear: at least 1.5-fold, but too variable to be sure. These genes are left out of the sets |
+
+`NC` after `UP` means the gene **stayed** high, not that it went back down.
+
+Two courses are named in words. `GRADUAL_UP` and `GRADUAL_DN` hold genes whose steps are each too small to count but whose total change is not. `RISE_THEN_FALL` joins every pattern with `UP` followed by `DN`, because each one alone has fewer than 10 genes.
+
+![Course of the genes in each time set](studies/tan2017/results/time_patterns.png)
+
+Thin lines are single genes, thick lines the median.
+
+`studies/<study>/results/time_patterns.csv` has the course of every measured gene, including patterns too rare to make a set.
 
 ## Use it
 
@@ -84,24 +109,31 @@ Reviewed facts (`facts/`) help to judge a set. They never decide which genes go 
 
 ## Sets held back
 
-`EP-M-0007` and `EP-H-0007` (proteins higher without Raptor) are not in the gene set files. They probably show B cells and mast cells or basophils in the samples, not an effect of losing Raptor. The cards are in `held_back/` so that nobody has to find this out twice.
+These are not in the gene set files:
+
+- `EP-M-0007` and `EP-H-0007`, proteins higher without Raptor. They probably show B cells and mast cells or basophils in the samples, not an effect of losing Raptor.
+- `EP-M-0015`, proteins that only fall after 8 h. It is small, mixed and holds antibody genes.
+
+The cards are in `held_back/` so that nobody has to find this out twice.
 
 ## Add a study
 
 1. Make a folder in `studies/` and copy `studies/STUDY_TEMPLATE.json` into it as `study.json`.
 2. Save the test results as `results/all_comparisons.csv` with the same columns as `studies/tan2017`.
-3. Give each set a new number. Never reuse or change an old number.
-4. Run `python scripts/2_build.py`, `python scripts/3_check.py` and `Rscript scripts/4_export.R`, in that order.
+3. For a time course, add the `time_course` block from the template, and one set for each pattern with at least 10 genes. The first build writes `time_patterns.csv`, which shows the patterns that occur. This works best with 3 to 6 time points.
+4. Give each set a new number. Never reuse or change an old number.
+5. Run `python scripts/2_build.py`, `python scripts/3_check.py` and `Rscript scripts/4_export.R`, in that order. For a time course, `python scripts/5_plot_times.py <study>` draws the picture.
 
 `scripts/1_analyze.R` and the "Repeat" text in `scripts/2_build.py` are written for the first study. They need small changes for the next one, including for data measured in human cells.
 
 When a published set changes, raise its `version`. When the library changes, raise `VERSION` and add a line to `CHANGELOG.md`.
 
-## Limits of version 0.1
+## Limits of version 0.2
 
 - One paper, one lab, two replicates per group.
 - Protein only. RNA and protein can disagree.
 - Only T cell activation in culture with antibodies.
+- The time patterns rest on 4 time points and have not been repeated. A gene near the 1.5-fold cutoff could fall into a neighboring pattern.
 
 ## Sources
 

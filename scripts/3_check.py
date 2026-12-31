@@ -35,6 +35,15 @@ for c in lib["sets"]:
         mouse = next(x for x in lib["sets"] if x["id"] == c["converted_from"])
         need(set(g) == {m2h[x] for x in mouse["genes"] if m2h.get(x)}, f"{n}: does not match its mouse set")
 need({r["id"] for r in index if r["in_gene_set_file"] == "yes"} == set(ids), "index.csv does not match the cards")
+# Time patterns: every gene follows the course its set is named for, and no gene is in two of these sets
+for study in {c["study"] for c in lib["sets"] if c.get("time_pattern")}:
+    tab = {r["gene"]: r for r in csv.DictReader(open(f"studies/{study}/results/time_patterns.csv", encoding="utf-8"))}
+    timed = [c for c in lib["sets"] if c.get("time_pattern") and c["study"] == study and c["species"] == c["measured_in"]]
+    for c in timed:
+        code = c["time_pattern"]["code"]
+        need(all(code in (tab[g]["pattern"], tab[g]["shape"]) and tab[g]["set"] == c["id"] for g in c["genes"]), f"{c['name']}: a gene does not follow this course")
+    every = [g for c in timed for g in c["genes"]]
+    need(len(every) == len(set(every)), f"{study}: a gene is in two time pattern sets")
 for sp in ("mouse", "human"):
     names = [c["name"] for c in lib["sets"] if c["species"] == sp]
     pairs = [l.rstrip("\n").split("\t") for l in open(f"exports/EASY-Pickings.{sp}.tsv", encoding="utf-8")][1:]

@@ -13,8 +13,33 @@
   "facts": "facts/<topic>.csv",
   "status": "draft",
   "version": 1,
-  "rule": {"fdr": 0.05, "fold": 1.5, "largest_set": 200, "smallest_set": 10},
-  "groups": {"treated_vs_control": ["treated cells", "control cells"]},
+  "rule": {
+    "fdr": 0.05,
+    "fold": 1.5,
+    "largest_set": 200,
+    "smallest_set": 10
+  },
+  "groups": {
+    "treated_vs_control": [
+      "treated cells",
+      "control cells"
+    ]
+  },
+  "time_course": {
+    "times": [
+      "0hr",
+      "4hr",
+      "24hr"
+    ],
+    "steps": [
+      "4h_vs_0h",
+      "24h_vs_4h"
+    ],
+    "from_start": [
+      "4h_vs_0h",
+      "24h_vs_0h"
+    ]
+  },
   "sets": [
     {
       "number": 0,
@@ -22,6 +47,21 @@
       "comparison": "treated_vs_control",
       "direction": "up",
       "kind": "",
+      "question": "",
+      "means": "",
+      "other_causes": "",
+      "cannot_tell": "",
+      "confirm": ""
+    },
+    {
+      "number": 0,
+      "name": "FIRSTAUTHORYEAR_CELL_TIME_0hr_4hrUP_24hrNC",
+      "pattern": [
+        "UP",
+        "NC"
+      ],
+      "words": "Rises by 4 h, then stays level",
+      "kind": "Change over time",
       "question": "",
       "means": "",
       "other_causes": "",
