@@ -1,0 +1,18 @@
+Data. The RNA-seq expression matrix (Example, Jurkat USP7 shRNA) held 10 samples and 13,496 genes. Expression is shown as log2(x + 1).
+
+Differential expression. USP7down (n = 6) was compared with USP7wt (n = 4) with the limma method: a linear model for each gene on log2(x + 1) values, with empirical Bayes moderated t statistics [1, 2]. P values were adjusted by the Benjamini-Hochberg method [3, 4]. Genes with an absolute log2 fold change above 1 and an adjusted P value below 0.05 were called differentially expressed (199 higher and 284 lower in USP7down).
+
+Outlier samples. Samples were screened with four checks: median correlation with samples of the same Group [5], robust distance on the main components [6], distance of the distribution of values from the typical one [7], and the spread of genes around their medians [8]. A check failed when its robust z, based on the median absolute deviation, was above 3.5 and the difference was large enough to matter. A sample failing two checks was called an outlier; 4 were found.
+
+Software. All analyses were run in EASY-highlite (https://shawlab-moffitt.github.io/EASY-Highlite/, 2027-01-01), a browser version of DRPPM-EASY [9]. It reimplements the methods above in JavaScript; the original R packages were not used.
+
+References
+1. Ritchie ME, Phipson B, Wu D, et al. limma powers differential expression analyses for RNA-sequencing and microarray studies. Nucleic Acids Res. 2015;43:e47. PMID: 25605792. doi:10.1093/nar/gkv007
+2. Smyth GK. Linear models and empirical bayes methods for assessing differential expression in microarray experiments. Stat Appl Genet Mol Biol. 2004;3:Article3. PMID: 16646809. doi:10.2202/1544-6115.1027
+3. Benjamini Y, Hochberg Y. Controlling the false discovery rate: a practical and powerful approach to multiple testing. J R Stat Soc Series B. 1995;57:289-300. doi:10.1111/j.2517-6161.1995.tb02031.x (not in PubMed)
+4. Benjamini Y, Drai D, Elmer G, et al. Controlling the false discovery rate in behavior genetics research. Behav Brain Res. 2001;125:279-284. PMID: 11682119. doi:10.1016/s0166-4328(01)00297-2
+5. Oldham MC, Langfelder P, Horvath S. Network methods for describing sample relationships in genomic datasets: application to Huntington's disease. BMC Syst Biol. 2012;6:63. PMID: 22691535. doi:10.1186/1752-0509-6-63
+6. Chen X, Zhang B, Wang T, et al. Robust principal component analysis for accurate outlier sample detection in RNA-Seq data. BMC Bioinformatics. 2020;21:269. PMID: 32600248. doi:10.1186/s12859-020-03608-0
+7. Kauffmann A, Gentleman R, Huber W. arrayQualityMetrics--a bioconductor package for quality assessment of microarray data. Bioinformatics. 2009;25:415-416. PMID: 19106121. doi:10.1093/bioinformatics/btn647
+8. Gandolfo LC, Speed TP. RLE plots: Visualizing unwanted variation in high dimensional data. PLoS One. 2018;13:e0191629. PMID: 29401521. doi:10.1371/journal.pone.0191629
+9. Obermayer A, Dong L, Hu Q, et al. DRPPM-EASY: A Web-Based Framework for Integrative Analysis of Multi-Omics Cancer Datasets. Biology. 2022;11:260. PMID: 35205126. doi:10.3390/biology11020260

@@ -13,3 +13,5 @@ EASY-Pickings	T cell activation	Change over time	TAN2017_TCELL_TIME_0hr_2hrNC_8h
 EASY-Pickings	T cell activation	Change over time	TAN2017_TCELL_TIME_GRADUAL_UP
 EASY-Pickings	T cell activation	Change over time	TAN2017_TCELL_TIME_0hr_2hrNC_8hrDN_16hrNC
 EASY-Pickings	T cell activation	Change over time	TAN2017_TCELL_TIME_GRADUAL_DN
+EASY-Pickings	USP7 in T-ALL	Response to losing a gene (cause is known)	SHAW2021_USP7DOWN_VS_USP7WT_UP_FROM_HUMAN
+EASY-Pickings	USP7 in T-ALL	Response to losing a gene (cause is known)	SHAW2021_USP7DOWN_VS_USP7WT_DN_FROM_HUMAN

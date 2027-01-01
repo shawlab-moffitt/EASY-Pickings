@@ -30,3 +30,7 @@ EP-H-0014,TAN2017_TCELL_TIME_0hr_2hrNC_8hrDN_16hrNC_FROM_MOUSE,human,mouse,T cel
 EP-M-0015,TAN2017_TCELL_TIME_0hr_2hrNC_8hrNC_16hrDN,mouse,mouse,T cell activation,Change over time,"Level until 8 h, then falls by 16 h",17,protein,draft,no,tan2017,28285833
 EP-M-0016,TAN2017_TCELL_TIME_GRADUAL_DN,mouse,mouse,T cell activation,Change over time,"Falls slowly: no single step reaches 1.5-fold, but the total change by 16 h does",133,protein,draft,yes,tan2017,28285833
 EP-H-0016,TAN2017_TCELL_TIME_GRADUAL_DN_FROM_MOUSE,human,mouse,T cell activation,Change over time,"Falls slowly: no single step reaches 1.5-fold, but the total change by 16 h does",110,protein,draft,yes,tan2017,28285833
+EP-H-0017,SHAW2021_USP7DOWN_VS_USP7WT_UP,human,human,USP7 in T-ALL,Response to losing a gene (cause is known),higher in USP7down than in USP7wt,200,RNA,draft,yes,shaw2021,33664368
+EP-M-0017,SHAW2021_USP7DOWN_VS_USP7WT_UP_FROM_HUMAN,mouse,human,USP7 in T-ALL,Response to losing a gene (cause is known),higher in USP7down than in USP7wt,147,RNA,draft,yes,shaw2021,33664368
+EP-H-0018,SHAW2021_USP7DOWN_VS_USP7WT_DN,human,human,USP7 in T-ALL,Response to losing a gene (cause is known),lower in USP7down than in USP7wt,200,RNA,draft,yes,shaw2021,33664368
+EP-M-0018,SHAW2021_USP7DOWN_VS_USP7WT_DN_FROM_HUMAN,mouse,human,USP7 in T-ALL,Response to losing a gene (cause is known),lower in USP7down than in USP7wt,134,RNA,draft,yes,shaw2021,33664368

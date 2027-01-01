@@ -1,5 +1,9 @@
 # Changes
 
+## 0.3, 2027-01-01
+
+- Added `shaw2021`: 2 human sets from Shaw TI, Dong L, Tian L, et al. Sci Rep 2021, PMID 33664368.
+
 ## New tools, 2027-01-01
 
 - Added a staging sheet: gene sets from EASY-Highlite can wait in a Google Sheet for review, and `update.py` takes the accepted ones. Connect it with `connect_staging.command`.

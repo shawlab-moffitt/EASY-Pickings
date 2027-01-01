@@ -1,0 +1,59 @@
+{
+  "study": "shaw2021",
+  "title": "Integrative network analysis reveals USP7 haploinsufficiency inhibits E-protein activity in pediatric T-lineage acute lymphoblastic leukemia (T-ALL)",
+  "citation": "Shaw TI, Dong L, Tian L, et al. Sci Rep 2021",
+  "pmid": "33664368",
+  "doi": "10.1038/s41598-021-84647-2",
+  "data": "GSE148522",
+  "species": "human",
+  "cells": "Jurkat cells (human T-ALL cell line) with an shRNA against USP7",
+  "molecule": "RNA",
+  "method": "RNA-seq, tested with limma, 6 against 4 samples",
+  "topic": "USP7 in T-ALL",
+  "status": "draft",
+  "version": 1,
+  "rule": {
+    "fdr": 0.05,
+    "fold": 1.5,
+    "largest_set": 200,
+    "smallest_set": 10
+  },
+  "cautions": [
+    "The samples of USP7wt vary much more than the others, so this group may be mixed."
+  ],
+  "groups": {
+    "USP7down_vs_USP7wt": [
+      "USP7down",
+      "USP7wt"
+    ]
+  },
+  "made_with": "EASY-highlite 2027-01-01i",
+  "sets": [
+    {
+      "number": 17,
+      "name": "SHAW2021_USP7DOWN_VS_USP7WT_UP",
+      "comparison": "USP7down_vs_USP7wt",
+      "direction": "up",
+      "kind": "Response to losing a gene (cause is known)",
+      "question": "Which genes are higher in USP7down than in USP7wt?",
+      "means": "Higher SH3BP5, KLF2, EOMES, TRGC2, TRGV8, TRGV7, S1PR1, GZMK, NKG7, CCR7, and ITGB7 suggest a T-cell differentiation, trafficking, and cytotoxicity-associated expression pattern. MYC target enrichment also suggests increased expression of growth-related programs.",
+      "other_causes": "The pattern could reflect differences in T-cell state or leukemia cell line, including the proportions of cells expressing T-cell receptor genes, GZMK, and NKG7. Growth conditions or sample handling could also affect MYC targets and RNA-processing genes.",
+      "cannot_tell": "This comparison cannot show that USP7 reduction directly causes these changes or identify the underlying regulatory mechanism. It also cannot distinguish altered expression within cells from differences in the Jurkat cell lines.",
+      "confirm": "Measure the highlighted T-cell genes and MYC targets in independent USP7down and USP7wt samples, with Jurkat cell lines assessed by flow cytometry.",
+      "drafted_by": "gpt-6-luna"
+    },
+    {
+      "number": 18,
+      "name": "SHAW2021_USP7DOWN_VS_USP7WT_DN",
+      "comparison": "USP7down_vs_USP7wt",
+      "direction": "down",
+      "kind": "Response to losing a gene (cause is known)",
+      "question": "Which genes are lower in USP7down than in USP7wt?",
+      "means": "Lower DNTT, SPINK2, RAG2, CD4, and CCR8 suggest reduced expression of a precursor or T-cell-associated program. Lower PFKFB4, ALDOC, PDK1, BNIP3, and NDRG1, alongside hypoxia and glycolysis enrichment, suggest reduced hypoxia- and metabolism-associated expression.",
+      "other_causes": "Differences in cell maturation or mixture could affect DNTT, RAG2, CD4, and CCR8. Oxygen availability, nutrient conditions, growth state, or sample handling could alter hypoxia, glycolysis, and stress-responsive genes.",
+      "cannot_tell": "This comparison cannot establish that USP7 reduction directly suppresses these programs or determine whether metabolic activity or oxygen levels changed. It cannot separate changes within cells from shifts in Jurkat cell lines.",
+      "confirm": "Measure DNTT, RAG2, PFKFB4, ALDOC, and BNIP3 in independent samples and assess oxygen and glycolytic activity under matched culture conditions.",
+      "drafted_by": "gpt-6-luna"
+    }
+  ]
+}

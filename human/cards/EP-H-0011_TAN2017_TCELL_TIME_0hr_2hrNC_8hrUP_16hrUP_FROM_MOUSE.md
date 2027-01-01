@@ -34,6 +34,12 @@ The growth program. MYC targets and IL-2/STAT5 signaling lead, as cells build up
 
 **Repeat:** The timing has not been repeated: the paper's second experiment only has 0 h and 16 h. Of the 174 genes also measured there, 171 (98%) end up on the same side of their starting level at 16 h.
 
+**Similar sets from other studies:**
+
+| Set | Shared genes | Times expected | P |
+|---|---|---|---|
+| SHAW2021_USP7DOWN_VS_USP7WT_UP (EP-H-0017) | 20 of 113 | 8.0× | 3.1e-13 |
+
 **Known themes (Hallmark sets, against the measured genes):**
 
 | Hallmark set | Shared genes | Times expected | FDR |

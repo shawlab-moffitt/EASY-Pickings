@@ -33,6 +33,12 @@ The result of T cell activation: IL-2/STAT5 signaling, cholesterol synthesis and
 
 **Repeat:** 167 of the 186 genes also measured in the paper's second experiment passed the same rule there at 16 h (90%; 23% of all shared genes did). Same lab and paper, so not an independent repeat.
 
+**Similar sets from other studies:**
+
+| Set | Shared genes | Times expected | P |
+|---|---|---|---|
+| SHAW2021_USP7DOWN_VS_USP7WT_UP (EP-H-0017) | 14 of 113 | 6.1× | 4.8e-08 |
+
 **Known themes (Hallmark sets, against the measured genes):**
 
 | Hallmark set | Shared genes | Times expected | FDR |

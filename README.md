@@ -5,14 +5,14 @@
 Gene sets with their meaning attached, for people and for AI agents. Every set comes from reanalyzed public data and has a card that says what it shows, what else could cause it, what it can't tell you and how strong the evidence is.
 
 <!-- counts:start -->
-**Version 0.2.** 1 study, 14 mouse sets and 14 human sets. None of the interpretations have been reviewed yet.
+**Version 0.3.** 2 studies, 16 mouse sets and 16 human sets. None of the interpretations have been reviewed yet.
 <!-- counts:end -->
 
 ## Mouse and human
 
 | | Mouse | Human |
 |---|---|---|
-| Gene set file | `mouse/EASY-Pickings.mouse.v0.2.gmt` | `human/EASY-Pickings.human.v0.2.gmt` |
+| Gene set file | `mouse/EASY-Pickings.mouse.v0.3.gmt` | `human/EASY-Pickings.human.v0.3.gmt` |
 | Cards | `mouse/cards/` | `human/cards/` |
 | Measured genes (background) | `mouse/background/` | `human/background/` |
 
@@ -159,6 +159,7 @@ The update checks the study, gives its sets the next free numbers, rebuilds the 
 | Study | Measured | Sets | Source |
 |---|---|---|---|
 | `tan2017` | protein, mouse: T cell activation | 14 | Tan H, Yang K, Li Y, et al. Immunity 2017, PMID 28285833 |
+| `shaw2021` | RNA, human: USP7 in T-ALL | 2 | Shaw TI, Dong L, Tian L, et al. Sci Rep 2021, PMID 33664368 |
 <!-- studies:end -->
 
 ## Sources
