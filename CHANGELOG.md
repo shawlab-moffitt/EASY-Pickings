@@ -1,5 +1,9 @@
 # Changes
 
+## New tools, 2027-01-01
+
+- Added a staging sheet: gene sets from EASY-Highlite can wait in a Google Sheet for review, and `update.py` takes the accepted ones. Connect it with `connect_staging.command`.
+
 ## New tools, 2026-12-31
 
 - Added `new_studies/` and `update.py`: put in a study file from EASY-Highlite and rebuild everything with one command.

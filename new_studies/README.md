@@ -1,5 +1,7 @@
 # Put new studies here
 
+Only for saved study files. Sets that you accepted in the staging sheet are fetched by the update itself.
+
 1. In EASY-Highlite, open the tab "Add to EASY-Pickings" and save the study file (`.zip`).
 2. Put that file in this folder, as it is.
 3. In the folder above, double-click `update.command` (Mac) or run `python3 update.py`.

@@ -1,15 +1,17 @@
 """Add new studies and rebuild the whole EASY-Pickings database.
 
-1. In EASY-Highlite, open the "Add to EASY-Pickings" tab and save the study file.
-2. Put the file, as it is, into the new_studies folder.
+1. In EASY-Highlite, open the "Add to EASY-Pickings" tab. Send the study to your staging sheet and set the good
+   sets to Accept there, or save the study file.
+2. A saved file goes into the new_studies folder, as it is. Accepted sets are fetched from the sheet by this script.
 3. Run this:  python3 update.py        (on a Mac you can double-click update.command)
 4. Look at the changes in GitHub Desktop, then commit and push.
 
 python3 update.py --check   says what would be added and changes nothing.
-With nothing in new_studies it rebuilds everything, for example after you edit a card in a study.json.
+python3 update.py --connect connects the staging sheet, once (on a Mac you can double-click connect_staging.command).
+With nothing new it rebuilds everything, for example after you edit a card in a study.json.
 Needs Python 3.9 or later, nothing else. If anything is wrong, no file is changed.
 """
-import csv, datetime, filecmp, gzip, io, json, math, os, re, shutil, subprocess, sys, tempfile, zipfile
+import base64, csv, datetime, filecmp, gzip, hashlib, io, json, math, os, re, shutil, ssl, subprocess, sys, tempfile, urllib.error, urllib.request, zipfile
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 INBOX = os.path.join(HERE, "new_studies")
@@ -17,6 +19,9 @@ KEEP = {"study.json", "all_comparisons.csv", "methods.txt"}      # the only file
 COLUMNS = ["comparison", "experiment", "gene", "uniprot", "name_in_paper", "same_peptides_as", "log2FC", "mean_log2", "t", "P", "FDR"]
 SKIP = {"README.md", ".DS_Store", ".gitkeep", "Thumbs.db"}
 LIMIT = 100_000_000
+LINK = os.path.join(HERE, ".staging.json")       # the address and key of the staging sheet. Listed in .gitignore: never push it
+TEXTS = ("means", "other_causes", "cannot_tell", "confirm")
+ADDRESS = r"https://script\.google\.com/(a/macros/[\w.-]+|macros)/s/[\w-]{20,}/exec|http://(localhost|127\.0\.0\.1)(:\d+)?/exec"
 
 
 class Problem(Exception):
@@ -31,7 +36,7 @@ def need(ok, text):
 def read_item(path):
     """The three known files of a study, from a zip file or a folder. Anything else in it is ignored."""
     found = {}
-    if os.path.isdir(path):
+    if isinstance(path, str) and os.path.isdir(path):
         for folder, _, files in os.walk(path):
             for f in files:
                 if f in KEEP:
@@ -41,7 +46,7 @@ def read_item(path):
                     found[f] = open(full, "rb").read()
     else:
         need(zipfile.is_zipfile(path), "is not a zip file or a folder. Use the file as EASY-Highlite saved it")
-        with zipfile.ZipFile(path) as z:
+        with zipfile.ZipFile(path) as z:             # a file on disk, or one from the staging sheet
             for i in z.infolist():
                 f = i.filename.rsplit("/", 1)[-1]
                 if f in KEEP and "__MACOSX" not in i.filename:
@@ -50,6 +55,79 @@ def read_item(path):
                     found[f] = z.read(i)
     need("study.json" in found and "all_comparisons.csv" in found, "has no study.json and all_comparisons.csv, so it is not a study file from EASY-Highlite")
     return {k: v.decode("utf-8-sig") for k, v in found.items()}
+
+
+def ask(link, op, **more):
+    """One question to the script in the staging sheet."""
+    body = json.dumps({"key": link["key"], "op": op, **more}).encode("utf-8")
+    try:
+        try:
+            with urllib.request.urlopen(urllib.request.Request(link["script"], body, {"Content-Type": "text/plain;charset=utf-8"}), timeout=120) as r:
+                text = r.read().decode("utf-8")
+        except urllib.error.URLError as e:
+            if not isinstance(getattr(e, "reason", None), ssl.SSLError) or not shutil.which("curl"):
+                raise
+            # some Python versions on a Mac come without the list of trusted sites; curl has it
+            r = subprocess.run(["curl", "-sSL", "--fail", "--max-time", "120", "-H", "Content-Type: text/plain;charset=utf-8", "--data-binary", "@-", link["script"]], input=body, capture_output=True)
+            need(r.returncode == 0, "the staging sheet did not answer: " + r.stderr.decode("utf-8", "replace").strip())
+            text = r.stdout.decode("utf-8")
+    except (OSError, UnicodeDecodeError) as e:
+        raise Problem(f"the staging sheet did not answer: {getattr(e, 'reason', e)}")
+    try:
+        a = json.loads(text)
+    except ValueError:
+        raise Problem('the staging sheet answered with a page, not with data. Deploy its script again as a web app with "Who has access: Anyone"')
+    need(isinstance(a, dict) and a.get("ok"), str(a.get("message", "the staging sheet refused") if isinstance(a, dict) else "the staging sheet refused").rstrip("."))
+    return a
+
+
+def connect():
+    print("This connects the staging sheet. You find both in its set-up steps, in EASY-Highlite under Add to EASY-Pickings.")
+    link = {"script": input("Web app address (ends in /exec): ").strip(), "key": input("Key: ").strip()}
+    need(re.fullmatch(ADDRESS, link["script"]), "That is not a web app address. It starts with https://script.google.com/ and ends in /exec")
+    need(link["key"], "The key is missing")
+    n = ask(link, "ping").get("count") or {}
+    with open(LINK, "w", encoding="utf-8") as f:
+        json.dump(link, f)
+    os.chmod(LINK, 0o600)
+    print(f"Connected. Accepted sets waiting in the sheet: {n.get('Accept', 0)}. The address and key are in .staging.json, which Git leaves out.")
+
+
+def staged():
+    """The accepted sets of the staging sheet: [(study file name, files, {set name: texts})]. Nothing when no sheet is connected."""
+    if not os.path.exists(LINK):
+        return None, []
+    try:
+        link = json.load(open(LINK, encoding="utf-8"))
+        need(re.fullmatch(ADDRESS, link["script"]) and isinstance(link["key"], str), "")
+    except (ValueError, KeyError, TypeError, Problem):
+        raise Problem("The connection to the staging sheet is damaged. Run python3 update.py --connect again")
+    out = []
+    for s in ask(link, "accepted").get("studies", []):
+        a = ask(link, "file", id=s["id"])
+        try:
+            data = base64.b64decode(a["file"], validate=True)
+        except ValueError:
+            data = b""
+        need(data and hashlib.sha256(data).hexdigest() == a.get("sha256"), f"staging sheet, {s['id']}: its data were changed or damaged. Send the study again from EASY-Highlite")
+        need(len(data) < LIMIT and zipfile.is_zipfile(io.BytesIO(data)), f"staging sheet, {s['id']}: its data are not a study file")
+        out.append((s["id"], data, {x["name"]: x for x in s["sets"]}))
+    return link, out
+
+
+def choose(S, want):
+    """Keep only the sets accepted in the sheet, with their texts as they are there. Genes and numbers always come from the study file."""
+    names = {s["name"] for s in S["sets"]}
+    need(set(want) <= names, f"the study file has no set called {', '.join(sorted(set(want) - names))}. Don't change the names in the sheet")
+    S["sets"] = [s for s in S["sets"] if s["name"] in want]
+    for s in S["sets"]:
+        for k in TEXTS:
+            v = re.sub(r"\s+", " ", str(want[s["name"]].get(k) or "")).strip()
+            need(len(v) <= 3000, f"{s['name']}: the text on {k.replace('_', ' ')} is over 3,000 characters")
+            if v != (s.get(k) or "").strip() and s.get("drafted_by"):
+                s["drafted_by"] = re.sub(r"(, edited)?$", ", edited", s["drafted_by"], count=1)
+            s[k] = v
+    return S
 
 
 def check_item(files):
@@ -213,23 +291,38 @@ def readme(root, version):
 
 def main():
     dry = "--check" in sys.argv[1:]
+    if "--connect" in sys.argv[1:]:
+        return connect()
     os.makedirs(INBOX, exist_ok=True)
     items = [f for f in sorted(os.listdir(INBOX)) if f not in SKIP and not f.startswith("._")]
     before = {c["name"]: c for c in json.load(open(os.path.join(HERE, "agent", "cards.json"), encoding="utf-8"))["sets"]}
-    print(f"Found {len(items)} new stud{'y' if len(items) == 1 else 'ies'} in new_studies." if items else "Nothing new in new_studies. Rebuilding from the studies that are here.")
+    link, sheet, away = None, [], ""
+    try:
+        link, sheet = staged()
+    except Problem as e:
+        need("did not answer" in str(e), str(e)[0].upper() + str(e)[1:])      # a sheet that is out of reach can wait, anything else can't
+        away = str(e)
+    queue = [(f"new_studies/{f}", os.path.join(INBOX, f), None, None) for f in items] + [(f"staging sheet, {i}", io.BytesIO(d), w, i) for i, d, w in sheet]
+    many = lambda n, one, more: f"{n} {one if n == 1 else more}"
+    found = ([many(len(items), "new study", "new studies") + " in new_studies"] if items else []) + ([many(sum(len(w) for _, _, w in sheet), "accepted set", "accepted sets") + f" of {many(len(sheet), 'study', 'studies')} in the staging sheet"] if sheet else [])
+    print("Found " + " and ".join(found) + "." if found else f"Nothing new in new_studies{' or accepted in the staging sheet' if link else ''}. Rebuilding from the studies that are here.")
+    if away:
+        print(f"Going on without the sheet: {away}.")
     with tempfile.TemporaryDirectory() as tmp:      # work on a copy, so that a problem changes nothing
         root = os.path.join(tmp, "db")
         shutil.copytree(HERE, root, ignore=shutil.ignore_patterns(".git", "new_studies", "__pycache__", ".DS_Store"))
         added = []
-        for f in items:
+        for where, source, want, _ in queue:
             try:
-                files = read_item(os.path.join(INBOX, f))
+                files = read_item(source)
                 S, rows = check_item(files)
+                if want is not None:
+                    S = choose(S, want)
                 got = merge(root, S, rows, files.get("methods.txt", ""))
             except Problem as e:
-                raise Problem(f"new_studies/{f}: {e}.")
+                raise Problem(f"{where}: {e}.")
             if got is None:
-                print(f"  {f}: already in the library.")
+                print(f"  {where}: already in the library.")
             else:
                 added.append((S, *got))
         path = os.path.join(root, "VERSION")
@@ -297,6 +390,12 @@ def main():
             except OSError:
                 left.append(f)
         print(f"Done: version {version}, {changed} files changed." if changed else "Everything was up to date.")
+        for _, _, want, i in queue:                  # the sheet hears of it only once the files are in place
+            if want is not None:
+                try:
+                    ask(link, "done", id=i, sets={n: cards[n]["id"] if n in cards else "held back" for n in want})
+                except Problem as e:
+                    print(f"The sheet could not be marked: {e}. Set {', '.join(want)} to \"In library\" there yourself.")
         if left:
             print("You can now delete these from new_studies:", ", ".join(left))
         if changed:

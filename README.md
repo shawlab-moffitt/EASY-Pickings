@@ -120,12 +120,23 @@ The cards are in `held_back/` so that nobody has to find this out twice.
 
 ## Add a study
 
-1. Analyze the data in [EASY-Highlite](https://shawlab-moffitt.github.io/EASY-Highlite/), open the tab **Add to EASY-Pickings** and save the study file.
-2. Put the file in `new_studies/`, as it is.
+1. Analyze the data in [EASY-Highlite](https://shawlab-moffitt.github.io/EASY-Highlite/) and open the tab **Add to EASY-Pickings**.
+2. Then either
+   - **review in a Google Sheet:** choose "Send to the staging sheet". In the sheet, correct the texts of each set and set its status to `Accept`, `Hold` or `Reject`; or
+   - **use a file:** save the study file and put it in `new_studies/`, as it is.
 3. Double-click `update.command` (Mac), or run `python3 update.py`. It needs Python 3.9 or later and nothing else.
 4. Look at the changes in GitHub Desktop, then commit and push.
 
 The update checks the study, gives its sets the next free numbers, rebuilds the mouse and human files, cards, exports and this page, raises the version and empties `new_studies/`. If something is wrong, it says what and changes nothing. `python3 update.py --check` only looks.
+
+### The staging sheet
+
+- **Connect it once.** The steps are in EASY-Highlite, under **Connect the sheet**. Then double-click `connect_staging.command` here (or run `python3 update.py --connect`) and give it the address and key.
+- **What the update takes:** only sets with the status `Accept`, with their texts as they are in the sheet. Gene lists and numbers always come from the study file, which is stored in a hidden tab and checked against its checksum. Changing a gene list or name in the sheet has no effect or stops the update.
+- **Afterwards** the sets read `In library`, with their number. Sets on hold can be accepted later and join the same study.
+- **The key** is in `.staging.json` on your computer. Git leaves that file out. Never add it: this repository is public.
+
+### Rules of the update
 
 - **One rule for all:** the update applies the rule above to the full table of tested genes. The cutoffs used on screen don't matter.
 - **Both species:** a study is used in the species it was measured in, and converted for the other. Those names end in `_FROM_MOUSE` or `_FROM_HUMAN`.
